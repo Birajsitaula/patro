@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="patroBgRoot" format="color" />
+    <attr name="patroBgSurface" format="color" />
+    <attr name="patroBgCardElevated" format="color" />
+    <attr name="patroBorderGlass" format="color" />
+    <attr name="patroInkPrimary" format="color" />
+    <attr name="patroInkSecondary" format="color" />
+    <attr name="patroAccentCrimson" format="color" />
+    <attr name="patroAccentGold" format="color" />
+    <attr name="patroAccentTeal" format="color" />
+    <attr name="patroHolidayBg" format="color" />
+    <attr name="patroTodayBg" format="color" />
+    <attr name="patroCellDefaultBg" format="color" />
+    <attr name="patroFocusRing" format="color" />
+</resources>

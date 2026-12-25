@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Patro.DarkFloodlight" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/dark_accent_crimson</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/dark_accent_gold</item>
+        <item name="colorTertiary">@color/dark_accent_teal</item>
+        <item name="colorSurface">@color/dark_bg_surface</item>
+        <item name="colorOnSurface">@color/dark_ink_primary</item>
+        <item name="colorSurfaceVariant">@color/dark_bg_elevated</item>
+        <item name="android:colorBackground">@color/dark_bg_root</item>
+        <item name="android:windowBackground">@color/dark_bg_root</item>
+        <item name="android:statusBarColor">@color/dark_bg_root</item>
+        <item name="android:navigationBarColor">@color/dark_bg_surface</item>
+        <item name="android:fontFamily">@font/noto_sans_devanagari</item>
+        <item name="fontFamily">@font/noto_sans_devanagari</item>
+
+        <item name="patroBgRoot">@color/dark_bg_root</item>
+        <item name="patroBgSurface">@color/dark_bg_surface</item>
+        <item name="patroBgCardElevated">@color/dark_bg_elevated</item>
+        <item name="patroBorderGlass">@color/dark_border_glass</item>
+        <item name="patroInkPrimary">@color/dark_ink_primary</item>
+        <item name="patroInkSecondary">@color/dark_ink_secondary</item>
+        <item name="patroAccentCrimson">@color/dark_accent_crimson</item>
+        <item name="patroAccentGold">@color/dark_accent_gold</item>
+        <item name="patroAccentTeal">@color/dark_accent_teal</item>
+        <item name="patroHolidayBg">@color/dark_holiday_bg</item>
+        <item name="patroTodayBg">@color/dark_today_bg</item>
+        <item name="patroCellDefaultBg">@color/dark_cell_bg</item>
+        <item name="patroFocusRing">@color/dark_focus_ring</item>
+    </style>
+
+    <style name="Theme.Patro.LightPaper" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/light_accent_crimson</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/light_accent_gold</item>
+        <item name="colorTertiary">@color/light_accent_teal</item>
+        <item name="colorSurface">@color/light_bg_surface</item>
+        <item name="colorOnSurface">@color/light_ink_primary</item>
+        <item name="colorSurfaceVariant">@color/light_bg_elevated</item>
+        <item name="android:colorBackground">@color/light_bg_root</item>
+        <item name="android:windowBackground">@color/light_bg_root</item>
+        <item name="android:statusBarColor">@color/light_bg_root</item>
+        <item name="android:navigationBarColor">@color/light_bg_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">@font/noto_sans_devanagari</item>
+        <item name="fontFamily">@font/noto_sans_devanagari</item>
+
+        <item name="patroBgRoot">@color/light_bg_root</item>
+        <item name="patroBgSurface">@color/light_bg_surface</item>
+        <item name="patroBgCardElevated">@color/light_bg_elevated</item>
+        <item name="patroBorderGlass">@color/light_border_glass</item>
+        <item name="patroInkPrimary">@color/light_ink_primary</item>
+        <item name="patroInkSecondary">@color/light_ink_secondary</item>
+        <item name="patroAccentCrimson">@color/light_accent_crimson</item>
+        <item name="patroAccentGold">@color/light_accent_gold</item>
+        <item name="patroAccentTeal">@color/light_accent_teal</item>
+        <item name="patroHolidayBg">@color/light_holiday_bg</item>
+        <item name="patroTodayBg">@color/light_today_bg</item>
+        <item name="patroCellDefaultBg">@color/light_cell_bg</item>
+        <item name="patroFocusRing">@color/light_focus_ring</item>
+    </style>
+</resources>

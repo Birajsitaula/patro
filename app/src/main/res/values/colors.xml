@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Floodlight Palette -->
+    <color name="dark_bg_root">#090E1A</color>
+    <color name="dark_bg_surface">#141E30</color>
+    <color name="dark_bg_elevated">#1D2B45</color>
+    <color name="dark_border_glass">#2C3F63</color>
+    <color name="dark_ink_primary">#F3F7FD</color>
+    <color name="dark_ink_secondary">#9FB1CC</color>
+    <color name="dark_accent_crimson">#EF5350</color>
+    <color name="dark_accent_gold">#F5B731</color>
+    <color name="dark_accent_teal">#2EC4B6</color>
+    <color name="dark_holiday_bg">#361823</color>
+    <color name="dark_today_bg">#22385C</color>
+    <color name="dark_cell_bg">#111929</color>
+    <color name="dark_focus_ring">#60A5FA</color>
+
+    <!-- Light Paper Palette -->
+    <color name="light_bg_root">#F7F4EC</color>
+    <color name="light_bg_surface">#FFFFFF</color>
+    <color name="light_bg_elevated">#EFEAE0</color>
+    <color name="light_border_glass">#DDD6C7</color>
+    <color name="light_ink_primary">#162032</color>
+    <color name="light_ink_secondary">#566175</color>
+    <color name="light_accent_crimson">#C62828</color>
+    <color name="light_accent_gold">#B45309</color>
+    <color name="light_accent_teal">#0F766E</color>
+    <color name="light_holiday_bg">#FDECEE</color>
+    <color name="light_today_bg">#FFF3D6</color>
+    <color name="light_cell_bg">#FFFFFF</color>
+    <color name="light_focus_ring">#1D4ED8</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

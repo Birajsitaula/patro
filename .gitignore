@@ -1,0 +1,29 @@
+# Build artifacts & outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+build/
+app/build/
+.gradle/
+.cxx/
+captures/
+
+# Local environment & signing secrets (NEVER commit)
+local.properties
+*.jks
+*.keystore
+keystore.properties
+keystore/
+.env
+.env.*
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+*.log

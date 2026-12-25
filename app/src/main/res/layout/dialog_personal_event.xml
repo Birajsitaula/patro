@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <EditText
+            android:id="@+id/et_event_title"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_focusable_card"
+            android:hint="Title / शीर्षक"
+            android:inputType="textCapSentences"
+            android:paddingHorizontal="12dp"
+            android:textColor="?attr/patroInkPrimary"
+            android:textColorHint="?attr/patroInkSecondary" />
+
+        <EditText
+            android:id="@+id/et_event_notes"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_focusable_card"
+            android:gravity="top|start"
+            android:hint="Notes / टिप्पणी"
+            android:inputType="textMultiLine|textCapSentences"
+            android:padding="10dp"
+            android:textColor="?attr/patroInkPrimary"
+            android:textColorHint="?attr/patroInkSecondary" />
+
+        <TextView
+            android:id="@+id/tv_dlg_category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Category / वर्ग"
+            android:textColor="?attr/patroInkSecondary"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/sp_event_category"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_focusable_card" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggle_event_cal_sys"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:checkedButton="@id/btn_ev_bs"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_ev_bs"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Bikram Sambat (BS)" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_ev_ad"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Gregorian (AD)" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/et_ev_year"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1.1"
+                android:background="@drawable/bg_focusable_card"
+                android:gravity="center"
+                android:hint="Year"
+                android:inputType="number"
+                android:textColor="?attr/patroInkPrimary" />
+
+            <EditText
+                android:id="@+id/et_ev_month"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="0.9"
+                android:background="@drawable/bg_focusable_card"
+                android:gravity="center"
+                android:hint="Month (1-12)"
+                android:inputType="number"
+                android:textColor="?attr/patroInkPrimary" />
+
+            <EditText
+                android:id="@+id/et_ev_day"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="0.9"
+                android:background="@drawable/bg_focusable_card"
+                android:gravity="center"
+                android:hint="Day"
+                android:inputType="number"
+                android:textColor="?attr/patroInkPrimary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_dlg_recurrence"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Recurrence / दोहोरिने क्रम"
+            android:textColor="?attr/patroInkSecondary"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/sp_event_recurrence"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_focusable_card" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/sw_reminder_enabled"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Alarm Reminder / अलार्म रिमाइन्डर"
+                android:textColor="?attr/patroInkPrimary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_pick_time"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="07:00" />
+        </LinearLayout>
+
+        <Spinner
+            android:id="@+id/sp_event_advance"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_focusable_card" />
+    </LinearLayout>
+</ScrollView>
