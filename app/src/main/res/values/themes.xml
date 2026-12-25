@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Patro.DarkFloodlight" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/dark_accent_crimson</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/dark_accent_teal</item>
+        <item name="colorOnPrimary">@color/dark_bg_root</item>
         <item name="colorSecondary">@color/dark_accent_gold</item>
         <item name="colorTertiary">@color/dark_accent_teal</item>
+        <item name="colorSecondaryContainer">@color/dark_today_bg</item>
+        <item name="colorOnSecondaryContainer">@color/dark_accent_teal</item>
+        <item name="colorOnSurfaceVariant">@color/dark_ink_secondary</item>
+        <item name="colorOutline">@color/dark_ink_secondary</item>
         <item name="colorSurface">@color/dark_bg_surface</item>
         <item name="colorOnSurface">@color/dark_ink_primary</item>
         <item name="colorSurfaceVariant">@color/dark_bg_elevated</item>
@@ -30,14 +34,18 @@
         <item name="patroFocusRing">@color/dark_focus_ring</item>
         <item name="patroCardDrawable">@drawable/bg_glass_card_dark</item>
         <item name="patroFocusableDrawable">@drawable/bg_focusable_card_dark</item>
-        <item name="patroCellDrawable">@drawable/bg_calendar_cell_dark</item>
+        <item name="patroCellDrawable">@drawable/bg_day</item>
     </style>
 
     <style name="Theme.Patro.LightPaper" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/light_accent_crimson</item>
+        <item name="colorPrimary">@color/light_accent_teal</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/light_accent_gold</item>
         <item name="colorTertiary">@color/light_accent_teal</item>
+        <item name="colorSecondaryContainer">@color/light_today_bg</item>
+        <item name="colorOnSecondaryContainer">@color/light_accent_teal</item>
+        <item name="colorOnSurfaceVariant">@color/light_ink_secondary</item>
+        <item name="colorOutline">@color/light_ink_secondary</item>
         <item name="colorSurface">@color/light_bg_surface</item>
         <item name="colorOnSurface">@color/light_ink_primary</item>
         <item name="colorSurfaceVariant">@color/light_bg_elevated</item>
@@ -64,6 +72,6 @@
         <item name="patroFocusRing">@color/light_focus_ring</item>
         <item name="patroCardDrawable">@drawable/bg_glass_card_light</item>
         <item name="patroFocusableDrawable">@drawable/bg_focusable_card_light</item>
-        <item name="patroCellDrawable">@drawable/bg_calendar_cell_light</item>
+        <item name="patroCellDrawable">@drawable/bg_day</item>
     </style>
 </resources>

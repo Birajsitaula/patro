@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="14dp">
-
         <!-- Tool Switcher -->
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggle_tool_mode"
@@ -19,7 +18,6 @@
             app:checkedButton="@id/btn_mode_converter"
             app:selectionRequired="true"
             app:singleSelection="true">
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_mode_converter"
                 style="@style/Widget.Material3.Button.OutlinedButton"
@@ -28,8 +26,10 @@
                 android:layout_weight="1"
                 android:focusable="true"
                 android:text="मिति रूपान्तरण"
-                android:textSize="13sp" />
-
+                android:textSize="14sp"
+                android:minHeight="48dp"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_mode_guna"
                 style="@style/Widget.Material3.Button.OutlinedButton"
@@ -38,9 +38,11 @@
                 android:layout_weight="1"
                 android:focusable="true"
                 android:text="गुण मिलान"
-                android:textSize="13sp" />
+                android:textSize="14sp"
+                android:minHeight="48dp"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
-
         <!-- SECTION 1: Date Converter + Age + Date Diff -->
         <LinearLayout
             android:id="@+id/panel_converter"
@@ -48,7 +50,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:orientation="vertical">
-
             <!-- Bidirectional BS <-> AD Converter Card -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -56,15 +57,13 @@
                 android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
-
                 <TextView
                     android:id="@+id/tv_conv_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="?attr/patroAccentGold"
-                    android:textSize="16sp"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
-
                 <com.google.android.material.button.MaterialButtonToggleGroup
                     android:id="@+id/toggle_conv_direction"
                     android:layout_width="match_parent"
@@ -73,7 +72,6 @@
                     app:checkedButton="@id/btn_dir_bs_to_ad"
                     app:selectionRequired="true"
                     app:singleSelection="true">
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_dir_bs_to_ad"
                         style="@style/Widget.Material3.Button.OutlinedButton"
@@ -81,8 +79,10 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:focusable="true"
-                        android:text="बि.सं. → ई.सं." />
-
+                        android:text="बि.सं. → ई.सं."
+                        android:minHeight="48dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="5dp" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_dir_ad_to_bs"
                         style="@style/Widget.Material3.Button.OutlinedButton"
@@ -90,19 +90,20 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:focusable="true"
-                        android:text="ई.सं. → बि.सं." />
+                        android:text="ई.सं. → बि.सं."
+                        android:minHeight="48dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="5dp" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:orientation="horizontal">
-
                     <EditText
                         android:id="@+id/et_conv_year"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1.1"
                         android:background="?attr/patroFocusableDrawable"
@@ -112,20 +113,20 @@
                         android:paddingHorizontal="8dp"
                         android:text="2083"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textColorHint="?attr/patroInkSecondary" />
-
+                        android:textColorHint="?attr/patroInkSecondary"
+                        android:minHeight="50dp" />
                     <Spinner
                         android:id="@+id/sp_conv_month"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1.5"
-                        android:background="?attr/patroFocusableDrawable" />
-
+                        android:background="?attr/patroFocusableDrawable"
+                        android:minHeight="50dp" />
                     <EditText
                         android:id="@+id/et_conv_day"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
                         android:layout_weight="0.8"
                         android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
@@ -134,47 +135,50 @@
                         android:paddingHorizontal="8dp"
                         android:text="10"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textColorHint="?attr/patroInkSecondary" />
+                        android:textColorHint="?attr/patroInkSecondary"
+                        android:minHeight="50dp" />
                 </LinearLayout>
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:orientation="horizontal">
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_convert_now"
                         style="@style/Widget.Material3.Button"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:layout_weight="1"
                         android:focusable="true"
                         android:text="रूपान्तरण गर्नुहोस्"
-                        app:backgroundTint="?attr/patroAccentCrimson" />
-
+                        app:backgroundTint="?attr/colorPrimary"
+                        android:minHeight="48dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_open_converted_in_cal"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="42dp"
+                        android:layout_height="wrap_content"
                         android:focusable="true"
-                        android:text="पात्रोमा हेर्नुहोस्" />
+                        android:text="पात्रोमा हेर्नुहोस्"
+                        android:minHeight="48dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp" />
                 </LinearLayout>
-
                 <TextView
                     android:id="@+id/tv_conv_result"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="?attr/patroFocusableDrawable"
+                    android:background="@drawable/bg_tonal"
                     android:lineSpacingExtra="4dp"
                     android:padding="12dp"
                     android:textColor="?attr/patroInkPrimary"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:accessibilityLiveRegion="polite" />
             </LinearLayout>
-
             <!-- Age & Date Difference Card -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -183,33 +187,29 @@
                 android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
-
                 <TextView
                     android:id="@+id/tv_diff_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="?attr/patroAccentTeal"
-                    android:textSize="16sp"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/tv_diff_from_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:textColor="?attr/patroInkSecondary"
-                    android:textSize="12sp" />
-
+                    android:textSize="13sp" />
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:orientation="horizontal">
-
                     <EditText
                         android:id="@+id/et_diff_from_y"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:background="?attr/patroFocusableDrawable"
@@ -218,12 +218,12 @@
                         android:inputType="number"
                         android:text="2055"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textColorHint="?attr/patroInkSecondary" />
-
+                        android:textColorHint="?attr/patroInkSecondary"
+                        android:minHeight="50dp" />
                     <EditText
                         android:id="@+id/et_diff_from_m"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="0.8"
                         android:background="?attr/patroFocusableDrawable"
@@ -232,12 +232,12 @@
                         android:inputType="number"
                         android:text="4"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textColorHint="?attr/patroInkSecondary" />
-
+                        android:textColorHint="?attr/patroInkSecondary"
+                        android:minHeight="50dp" />
                     <EditText
                         android:id="@+id/et_diff_from_d"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
+                        android:layout_height="wrap_content"
                         android:layout_weight="0.8"
                         android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
@@ -245,27 +245,25 @@
                         android:inputType="number"
                         android:text="15"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textColorHint="?attr/patroInkSecondary" />
+                        android:textColorHint="?attr/patroInkSecondary"
+                        android:minHeight="50dp" />
                 </LinearLayout>
-
                 <TextView
                     android:id="@+id/tv_diff_to_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:textColor="?attr/patroInkSecondary"
-                    android:textSize="12sp" />
-
+                    android:textSize="13sp" />
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:orientation="horizontal">
-
                     <EditText
                         android:id="@+id/et_diff_to_y"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:background="?attr/patroFocusableDrawable"
@@ -273,12 +271,12 @@
                         android:hint="BS Year"
                         android:inputType="number"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textColorHint="?attr/patroInkSecondary" />
-
+                        android:textColorHint="?attr/patroInkSecondary"
+                        android:minHeight="50dp" />
                     <EditText
                         android:id="@+id/et_diff_to_m"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="0.8"
                         android:background="?attr/patroFocusableDrawable"
@@ -286,44 +284,46 @@
                         android:hint="M"
                         android:inputType="number"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textColorHint="?attr/patroInkSecondary" />
-
+                        android:textColorHint="?attr/patroInkSecondary"
+                        android:minHeight="50dp" />
                     <EditText
                         android:id="@+id/et_diff_to_d"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
+                        android:layout_height="wrap_content"
                         android:layout_weight="0.8"
                         android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="D"
                         android:inputType="number"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textColorHint="?attr/patroInkSecondary" />
+                        android:textColorHint="?attr/patroInkSecondary"
+                        android:minHeight="50dp" />
                 </LinearLayout>
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_calc_diff"
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="match_parent"
-                    android:layout_height="42dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:focusable="true"
                     android:text="उमेर र मिति अन्तर गणना"
-                    app:backgroundTint="?attr/patroBgCardElevated" />
-
+                    app:backgroundTint="?attr/patroBgCardElevated"
+                    android:minHeight="48dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp" />
                 <TextView
                     android:id="@+id/tv_diff_result"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="?attr/patroFocusableDrawable"
+                    android:background="@drawable/bg_tonal"
                     android:lineSpacingExtra="4dp"
                     android:padding="12dp"
                     android:textColor="?attr/patroInkPrimary"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:accessibilityLiveRegion="polite" />
             </LinearLayout>
         </LinearLayout>
-
         <!-- SECTION 2: Kundali Guna Milan (36-Point Ashtakoot) -->
         <LinearLayout
             android:id="@+id/panel_guna_milan"
@@ -332,35 +332,31 @@
             android:layout_marginTop="12dp"
             android:orientation="vertical"
             android:visibility="gone">
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
-
                 <TextView
                     android:id="@+id/tv_guna_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="?attr/patroAccentGold"
-                    android:textSize="16sp"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/tv_groom_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textColor="?attr/patroInkSecondary"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
-
                 <EditText
                     android:id="@+id/et_groom_name"
                     android:layout_width="match_parent"
-                    android:layout_height="42dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:background="?attr/patroFocusableDrawable"
                     android:hint="Groom Name (optional, e.g. Ram)"
@@ -368,43 +364,41 @@
                     android:paddingHorizontal="10dp"
                     android:textColor="?attr/patroInkPrimary"
                     android:textColorHint="?attr/patroInkSecondary"
-                    android:textSize="13sp" />
-
+                    android:textSize="14sp"
+                    android:minHeight="50dp" />
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:orientation="horizontal">
-
                     <Spinner
                         android:id="@+id/sp_groom_nakshatra"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="2"
-                        android:background="?attr/patroFocusableDrawable" />
-
+                        android:background="?attr/patroFocusableDrawable"
+                        android:minHeight="50dp" />
                     <Spinner
                         android:id="@+id/sp_groom_pada"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="?attr/patroFocusableDrawable" />
+                        android:background="?attr/patroFocusableDrawable"
+                        android:minHeight="50dp" />
                 </LinearLayout>
-
                 <TextView
                     android:id="@+id/tv_bride_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:textColor="?attr/patroInkSecondary"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
-
                 <EditText
                     android:id="@+id/et_bride_name"
                     android:layout_width="match_parent"
-                    android:layout_height="42dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:background="?attr/patroFocusableDrawable"
                     android:hint="Bride Name (optional, e.g. Sita)"
@@ -412,41 +406,42 @@
                     android:paddingHorizontal="10dp"
                     android:textColor="?attr/patroInkPrimary"
                     android:textColorHint="?attr/patroInkSecondary"
-                    android:textSize="13sp" />
-
+                    android:textSize="14sp"
+                    android:minHeight="50dp" />
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:orientation="horizontal">
-
                     <Spinner
                         android:id="@+id/sp_bride_nakshatra"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="2"
-                        android:background="?attr/patroFocusableDrawable" />
-
+                        android:background="?attr/patroFocusableDrawable"
+                        android:minHeight="50dp" />
                     <Spinner
                         android:id="@+id/sp_bride_pada"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="?attr/patroFocusableDrawable" />
+                        android:background="?attr/patroFocusableDrawable"
+                        android:minHeight="50dp" />
                 </LinearLayout>
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_calculate_guna"
                     style="@style/Widget.Material3.Button"
                     android:layout_width="match_parent"
-                    android:layout_height="44dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:focusable="true"
                     android:text="अष्टकूट गुण मिलान हेर्नुहोस्"
-                    app:backgroundTint="?attr/patroAccentCrimson" />
+                    app:backgroundTint="?attr/colorPrimary"
+                    android:minHeight="48dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp" />
             </LinearLayout>
-
             <!-- Score Summary Card -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -455,7 +450,6 @@
                 android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
-
                 <TextView
                     android:id="@+id/tv_guna_total_score"
                     android:layout_width="wrap_content"
@@ -463,7 +457,6 @@
                     android:textColor="?attr/patroAccentGold"
                     android:textSize="24sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/tv_guna_verdict"
                     android:layout_width="wrap_content"
@@ -472,15 +465,13 @@
                     android:textColor="?attr/patroInkPrimary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/tv_guna_rashi_pair"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textColor="?attr/patroAccentTeal"
-                    android:textSize="13sp" />
-
+                    android:textSize="14sp" />
                 <TextView
                     android:id="@+id/tv_guna_dosha_note"
                     android:layout_width="match_parent"
@@ -488,9 +479,8 @@
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="3dp"
                     android:textColor="?attr/patroInkSecondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
-
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_koot_scores"
                 android:layout_width="match_parent"

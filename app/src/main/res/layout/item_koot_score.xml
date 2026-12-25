@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
@@ -8,13 +9,11 @@
     android:orientation="horizontal"
     android:paddingHorizontal="12dp"
     android:paddingVertical="10dp">
-
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical">
-
         <TextView
             android:id="@+id/tv_koot_name"
             android:layout_width="wrap_content"
@@ -22,24 +21,22 @@
             android:textColor="?attr/patroInkPrimary"
             android:textSize="14sp"
             android:textStyle="bold" />
-
         <TextView
             android:id="@+id/tv_koot_detail"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textColor="?attr/patroInkSecondary"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
-
     <TextView
         android:id="@+id/tv_koot_score"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="?attr/patroFocusableDrawable"
+        android:background="@drawable/bg_tonal"
         android:paddingHorizontal="10dp"
         android:paddingVertical="5dp"
         android:textColor="?attr/patroAccentGold"
-        android:textSize="13sp"
+        android:textSize="14sp"
         android:textStyle="bold" />
 </LinearLayout>

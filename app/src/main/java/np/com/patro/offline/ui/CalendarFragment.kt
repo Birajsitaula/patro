@@ -186,7 +186,7 @@ class CalendarFragment : Fragment() {
         }
 
         binding.btnToday.text = if (isNp) "आज" else "Today"
-        binding.btnAddDayEvent.text = if (isNp) "+ कार्यक्रम" else "+ Event"
+        binding.btnAddDayEvent.text = if (isNp) "कार्यक्रम" else "Add event"
         binding.btnShareDayCard.text = if (isNp) "सेयर" else "Share"
 
         val monthTitle = if (isNp) {
@@ -203,19 +203,30 @@ class CalendarFragment : Fragment() {
         binding.tvAdMonthRange.text =
             "${NepaliNumerals.AD_MONTHS_SHORT_EN[firstAd.month - 1]} ${firstAd.year} – ${NepaliNumerals.AD_MONTHS_SHORT_EN[lastAd.month - 1]} ${lastAd.year}"
 
-        // Build 42-cell grid
+        binding.btnPrevMonth.contentDescription = if (isNp) "अघिल्लो महिना" else "Previous month"
+        binding.btnNextMonth.contentDescription = if (isNp) "अर्को महिना" else "Next month"
+        binding.btnPrevMonth.isEnabled = displayedYear > BsCalendarEngine.MIN_BS_YEAR || displayedMonth > 1
+        binding.btnNextMonth.isEnabled = displayedYear < BsCalendarEngine.MAX_BS_YEAR || displayedMonth < 12
+
         val leadingBlanks = BsCalendarEngine.weekdayIndex(firstAd) // 0=Sun..6=Sat
         val personalMonthMap = eventRepo.getEventsInBsMonth(displayedYear, displayedMonth)
 
-        val cells = ArrayList<CalendarCell>(42)
-        for (slot in 0 until 42) {
-            val offsetFromFirst = slot - leadingBlanks
-            val epochDay = BsCalendarEngine.bsToEpochDay(firstBs) + offsetFromFirst.toLong()
-            val minDay = BsCalendarEngine.bsToEpochDay(BsDate(BsCalendarEngine.MIN_BS_YEAR, 1, 1))
-            val maxDay = BsCalendarEngine.bsToEpochDay(BsDate(BsCalendarEngine.MAX_BS_YEAR, 12, BsCalendarEngine.getDaysInBsMonth(BsCalendarEngine.MAX_BS_YEAR, 12)))
-            val clampedEpoch = epochDay.coerceIn(minDay, maxDay)
-            val cellBs = BsCalendarEngine.epochDayToBs(clampedEpoch)
-            val cellAd = BsCalendarEngine.epochDayToAd(clampedEpoch)
+        val slots = ((leadingBlanks + daysInMonth + 6) / 7) * 7
+        val cells = ArrayList<CalendarCell?>(slots)
+        val firstEpoch = BsCalendarEngine.bsToEpochDay(firstBs)
+        val minDay = BsCalendarEngine.bsToEpochDay(BsDate(BsCalendarEngine.MIN_BS_YEAR, 1, 1))
+        val maxYear = BsCalendarEngine.MAX_BS_YEAR
+        val maxDay = BsCalendarEngine.bsToEpochDay(
+            BsDate(maxYear, 12, BsCalendarEngine.getDaysInBsMonth(maxYear, 12))
+        )
+        for (slot in 0 until slots) {
+            val epochDay = firstEpoch + slot - leadingBlanks
+            if (epochDay !in minDay..maxDay) {
+                cells.add(null)
+                continue
+            }
+            val cellBs = BsCalendarEngine.epochDayToBs(epochDay)
+            val cellAd = BsCalendarEngine.epochDayToAd(epochDay)
             val inCurrent = cellBs.year == displayedYear && cellBs.month == displayedMonth
 
             val panchang = PanchangEngine.calculateForDate(cellBs, state.city, isNp)
@@ -261,13 +272,24 @@ class CalendarFragment : Fragment() {
         val panchang = PanchangEngine.calculateForDate(selBs, state.city, isNp)
         val selAd = panchang.adDate
 
-        binding.tvSelectedBs.text = if (isNp) {
+        binding.dateBanner.tvSelectedBs.text = if (isNp) {
             "${NepaliNumerals.formatBsDate(selBs, true)} बि.सं."
         } else {
             "${NepaliNumerals.formatBsDate(selBs, false)} BS"
         }
         val wd = if (isNp) NepaliNumerals.WEEKDAYS_NP[panchang.weekdayIndex] else NepaliNumerals.WEEKDAYS_EN[panchang.weekdayIndex]
-        binding.tvSelectedAdWeekday.text = "$wd • ${NepaliNumerals.formatAdDate(selAd, false)}"
+        binding.dateBanner.tvSelectedAdWeekday.text = "$wd • ${NepaliNumerals.formatAdDate(selAd, false)}"
+
+        binding.dateBanner.tvLunarDay.text = if (isNp) {
+            "${panchang.pakshaNp} ${panchang.tithiNameNp}"
+        } else {
+            "${panchang.pakshaEn} ${panchang.tithiNameEn}"
+        }
+        binding.dateBanner.tvSunTimes.text = if (isNp) {
+            "सूर्योदय ${panchang.sunriseTime}  •  सूर्यास्त ${panchang.sunsetTime}"
+        } else {
+            "Sunrise ${panchang.sunriseTime}  •  Sunset ${panchang.sunsetTime}"
+        }
 
         val holidays = officialRepo.getEntriesForDate(selBs, selAd, panchang)
         if (holidays.isNotEmpty()) {
@@ -325,9 +347,9 @@ class CalendarFragment : Fragment() {
         }
         if (alertLines.isEmpty()) {
             binding.tvDayAlertsSummary.text = if (isNp) {
-                "✓ भद्रा र पञ्चक आज सक्रिय छैनन्।"
+                "✓ भद्रा र पञ्चक सक्रिय छैनन्।"
             } else {
-                "✓ No Bhadra or Panchak alert today."
+                "✓ No Bhadra or Panchak alert for this date."
             }
         } else {
             binding.tvDayAlertsSummary.text = alertLines.joinToString("\n")

@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/cell_root"
     android:layout_width="match_parent"
-    android:layout_height="56dp"
-    android:layout_margin="2dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="1dp"
     android:background="?attr/patroCellDrawable"
     android:clickable="true"
     android:focusable="true"
-    android:gravity="center_horizontal"
+    android:gravity="center"
     android:orientation="vertical"
     android:paddingHorizontal="3dp"
-    android:paddingVertical="4dp">
-
+    android:paddingVertical="3dp"
+    android:minHeight="58dp">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-
         <TextView
             android:id="@+id/tv_ad_day"
             android:layout_width="0dp"
@@ -27,8 +27,8 @@
             android:maxLines="1"
             android:text="25"
             android:textColor="?attr/patroInkSecondary"
-            android:textSize="9sp" />
-
+            android:textSize="10sp"
+            android:includeFontPadding="false" />
         <View
             android:id="@+id/dot_marker"
             android:layout_width="6dp"
@@ -36,16 +36,15 @@
             android:background="@drawable/ic_nav_panchang"
             android:visibility="invisible" />
     </LinearLayout>
-
     <TextView
         android:id="@+id/tv_bs_day"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="१०"
         android:textColor="?attr/patroInkPrimary"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:includeFontPadding="false" />
     <TextView
         android:id="@+id/tv_tithi_short"
         android:layout_width="match_parent"
@@ -55,5 +54,6 @@
         android:maxLines="1"
         android:text="द्वि."
         android:textColor="?attr/patroInkSecondary"
-        android:textSize="8sp" />
+        android:textSize="10sp"
+        android:includeFontPadding="false" />
 </LinearLayout>

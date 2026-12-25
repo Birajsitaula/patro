@@ -111,10 +111,10 @@ class EventsFragment : Fragment() {
         val isNp = state.isNepali
         binding.btnTabPersonal.text = if (isNp) "मेरा कार्यक्रम" else "My Events"
         binding.btnTabHolidays.text = if (isNp) "चाडपर्व र बिदा" else "Holidays & Festivals"
-        binding.btnNewEvent.text = if (isNp) "+ थप्नुहोस्" else "+ Add"
+        binding.btnNewEvent.text = if (isNp) "कार्यक्रम थप्नुहोस्" else "Add event"
 
         // Check Exact Alarm permission on API 31+
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !AlarmScheduler.canScheduleExactAlarms(requireContext())) {
+        if (!showHolidaysTab && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !AlarmScheduler.canScheduleExactAlarms(requireContext())) {
             binding.bannerAlarmPermission.visibility = View.VISIBLE
             binding.tvAlarmPermissionMsg.text = if (isNp) {
                 "ठीक समयमा रिमाइन्डर बजाउन 'Alarms & Reminders' अनुमति आवश्यक पर्न सक्छ।"
@@ -191,10 +191,12 @@ class EventsFragment : Fragment() {
 
         if (rows.isEmpty()) {
             binding.tvEventsEmpty.visibility = View.VISIBLE
-            binding.tvEventsEmpty.text = if (isNp) {
-                "कुनै व्यक्तिगत कार्यक्रम थपिएको छैन।\nजन्मदिन, वार्षिकोत्सव वा पूजा रिमाइन्डर थप्न '+ थप्नुहोस्' थिच्नुहोस्।"
+            binding.tvEventsEmpty.text = if (showHolidaysTab) {
+                if (isNp) "आगामी चाडपर्व वा बिदा भेटिएन।" else "No upcoming festivals or holidays."
+            } else if (isNp) {
+                "कुनै व्यक्तिगत कार्यक्रम थपिएको छैन।\nजन्मदिन, वार्षिकोत्सव वा पूजा रिमाइन्डर थप्न 'कार्यक्रम थप्नुहोस्' थिच्नुहोस्।"
             } else {
-                "No personal events saved yet.\nTap '+ Add' to schedule birthdays, anniversaries, or puja reminders offline."
+                "No personal events saved yet.\nTap 'Add event' to schedule birthdays, anniversaries, or puja reminders offline."
             }
         } else {
             binding.tvEventsEmpty.visibility = View.GONE

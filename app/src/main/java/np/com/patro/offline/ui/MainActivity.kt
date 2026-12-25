@@ -194,11 +194,13 @@ class MainActivity : AppCompatActivity(), PatroHost {
                     val isNp = state.isNepali
                     binding.tvAppTitle.text = "MitiSutra"
                     binding.tvAppSubtitle.text = if (isNp) {
-                        "अफलाइन नेपाली पात्रो • NST +०५:४५"
+                        "नेपाली पात्रो"
                     } else {
-                        "Offline Nepali Patro • NST +05:45"
+                        "Nepali Patro"
                     }
                     binding.btnLangToggle.text = if (isNp) "EN" else "नेपाली"
+                    binding.btnThemeToggle.contentDescription = if (isNp) "थिम बदल्नुहोस्" else "Switch theme"
+                    binding.btnLangToggle.contentDescription = if (isNp) "Switch to English" else "नेपालीमा हेर्नुहोस्"
                     binding.btnThemeToggle.text =
                         if (state.themeMode == AppThemeMode.DARK_FLOODLIGHT) "☀" else "☾"
                     binding.btnCityPicker.text = if (isNp) state.city.nameNp else state.city.nameEn

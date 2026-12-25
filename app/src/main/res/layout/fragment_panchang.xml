@@ -1,88 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="14dp">
-
         <!-- Hero Panchang Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="?attr/patroCardDrawable"
             android:orientation="vertical"
-            android:padding="16dp">
-
+            android:padding="8dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
-
+                android:orientation="vertical"
+                android:background="@drawable/bg_sky"
+                android:padding="16dp">
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:orientation="vertical">
-
                     <TextView
                         android:id="@+id/tv_panchang_heading"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="?attr/patroAccentGold"
-                        android:textSize="13sp"
+                        android:textColor="#FFDB99"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tv_panchang_date_hero"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="?attr/patroInkPrimary"
+                        android:textColor="#FFFFFF"
                         android:textSize="21sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tv_panchang_ad_sub"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="?attr/patroInkSecondary"
-                        android:textSize="13sp" />
+                        android:textColor="#DEEFFA"
+                        android:textSize="14sp" />
                 </LinearLayout>
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_share_panchang"
                     style="@style/Widget.Material3.Button"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:focusable="true"
                     android:text="सेयर कार्ड"
-                    android:textSize="12sp"
-                    app:backgroundTint="?attr/patroAccentCrimson"
-                    app:cornerRadius="20dp" />
+                    android:textSize="13sp"
+                    app:backgroundTint="#DEFAF2"
+                    app:cornerRadius="20dp"
+                    android:minHeight="48dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:layout_marginTop="8dp"
+                    android:textColor="#102E49"
+                    app:icon="@drawable/ic_share"
+                    app:iconTint="#102E49" />
             </LinearLayout>
-
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="12dp"
                 android:background="?attr/patroBorderGlass" />
-
             <TextView
                 android:id="@+id/tv_panchang_details"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:lineSpacingExtra="5dp"
+                android:lineSpacingExtra="7dp"
                 android:textColor="?attr/patroInkPrimary"
-                android:textSize="14sp" />
+                android:textSize="15sp"
+                android:padding="8dp" />
         </LinearLayout>
-
         <!-- Muhurta & Alerts Card -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -91,7 +90,6 @@
             android:background="?attr/patroCardDrawable"
             android:orientation="vertical"
             android:padding="16dp">
-
             <TextView
                 android:id="@+id/tv_muhurta_title"
                 android:layout_width="wrap_content"
@@ -99,7 +97,6 @@
                 android:textColor="?attr/patroAccentTeal"
                 android:textSize="16sp"
                 android:textStyle="bold" />
-
             <TextView
                 android:id="@+id/tv_muhurta_body"
                 android:layout_width="match_parent"
@@ -107,9 +104,8 @@
                 android:layout_marginTop="8dp"
                 android:lineSpacingExtra="5dp"
                 android:textColor="?attr/patroInkPrimary"
-                android:textSize="13sp" />
+                android:textSize="14sp" />
         </LinearLayout>
-
         <!-- Daily Rashifal Section -->
         <TextView
             android:id="@+id/tv_rashifal_section_title"
@@ -120,12 +116,10 @@
             android:textColor="?attr/patroInkPrimary"
             android:textSize="17sp"
             android:textStyle="bold" />
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_rashifal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:nestedScrollingEnabled="false" />
-
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

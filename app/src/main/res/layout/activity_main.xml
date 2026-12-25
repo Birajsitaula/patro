@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/patroBgRoot">
-
     <LinearLayout
         android:id="@+id/top_bar"
         android:layout_width="0dp"
@@ -13,87 +13,92 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp"
+        android:paddingVertical="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
-
             <TextView
                 android:id="@+id/tv_app_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="MitiSutra"
-                android:textColor="?attr/patroInkPrimary"
-                android:textSize="18sp"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="20sp"
                 android:textStyle="bold" />
-
             <TextView
                 android:id="@+id/tv_app_subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="अफलाइन पञ्चाङ्ग • NST +०५:४५"
                 android:textColor="?attr/patroInkSecondary"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_city_picker"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
             android:focusable="true"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
+            android:insetTop="4dp"
+            android:insetBottom="4dp"
+            android:minWidth="48dp"
             android:paddingHorizontal="10dp"
             android:text="काठमाडौं"
             android:textColor="?attr/patroInkPrimary"
-            android:textSize="12sp"
+            android:textSize="13sp"
             app:cornerRadius="18dp"
-            app:strokeColor="?attr/patroBorderGlass" />
-
+            app:strokeColor="?attr/patroBorderGlass"
+            android:minHeight="48dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:maxWidth="100dp"
+            android:maxLines="1"
+            android:ellipsize="end" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_lang_toggle"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
             android:focusable="true"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
+            android:insetTop="4dp"
+            android:insetBottom="4dp"
+            android:minWidth="48dp"
             android:paddingHorizontal="12dp"
             android:text="EN"
             android:textColor="?attr/patroInkPrimary"
-            android:textSize="12sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             app:backgroundTint="?attr/patroBgCardElevated"
-            app:cornerRadius="18dp" />
-
+            app:cornerRadius="18dp"
+            android:minHeight="48dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_theme_toggle"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="wrap_content"
             android:focusable="true"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
+            android:insetTop="4dp"
+            android:insetBottom="4dp"
+            android:minWidth="48dp"
             android:paddingHorizontal="10dp"
             android:text="☀"
             android:textColor="?attr/patroAccentGold"
-            android:textSize="14sp"
+            android:textSize="20sp"
             app:cornerRadius="18dp"
-            app:strokeColor="?attr/patroBorderGlass" />
+            app:strokeColor="?attr/patroBorderGlass"
+            android:minHeight="48dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp" />
     </LinearLayout>
-
     <View
         android:id="@+id/top_divider"
         android:layout_width="0dp"
@@ -102,7 +107,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/top_bar" />
-
     <FrameLayout
         android:id="@+id/fragment_container"
         android:layout_width="0dp"
@@ -111,18 +115,16 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/top_divider" />
-
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="?attr/patroBgSurface"
-        app:itemIconTint="?attr/patroInkPrimary"
-        app:itemTextColor="?attr/patroInkPrimary"
+        app:itemIconTint="@color/navigation_item"
+        app:itemTextColor="@color/navigation_item"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:menu="@menu/bottom_nav_menu" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>

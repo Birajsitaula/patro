@@ -1,46 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/swipe_refresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="12dp">
-
             <!-- Month Navigation Card -->
+            <include
+                android:id="@+id/date_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                layout="@layout/date_banner" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
-                android:padding="10dp">
-
+                android:padding="8dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
-
                     <ImageButton
                         android:id="@+id/btn_prev_month"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:background="?attr/patroFocusableDrawable"
                         android:contentDescription="Previous Month"
                         android:focusable="true"
-                        android:padding="8dp"
+                        android:padding="12dp"
                         android:src="@drawable/ic_chevron_left"
                         android:tint="?attr/patroInkPrimary" />
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_month_year_jump"
                         style="@style/Widget.Material3.Button.TextButton"
@@ -51,38 +52,41 @@
                         android:text="पुष २०८३"
                         android:textColor="?attr/patroInkPrimary"
                         android:textSize="17sp"
-                        android:textStyle="bold" />
-
+                        android:textStyle="bold"
+                        android:minHeight="48dp"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_today"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="34dp"
-                        android:layout_marginEnd="6dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="0dp"
                         android:focusable="true"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
+                        android:insetTop="5dp"
+                        android:insetBottom="5dp"
                         android:minWidth="0dp"
                         android:paddingHorizontal="12dp"
                         android:text="आज"
-                        android:textColor="?attr/patroAccentGold"
-                        android:textSize="12sp"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="13sp"
                         android:textStyle="bold"
                         app:backgroundTint="?attr/patroBgCardElevated"
-                        app:cornerRadius="17dp" />
-
+                        app:cornerRadius="17dp"
+                        android:minHeight="48dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp" />
                     <ImageButton
                         android:id="@+id/btn_next_month"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:background="?attr/patroFocusableDrawable"
                         android:contentDescription="Next Month"
                         android:focusable="true"
-                        android:padding="8dp"
+                        android:padding="12dp"
                         android:src="@drawable/ic_chevron_right"
                         android:tint="?attr/patroInkPrimary" />
                 </LinearLayout>
-
                 <TextView
                     android:id="@+id/tv_ad_month_range"
                     android:layout_width="match_parent"
@@ -91,16 +95,16 @@
                     android:paddingBottom="6dp"
                     android:text="Dec 2026 – Jan 2027"
                     android:textColor="?attr/patroInkSecondary"
-                    android:textSize="12sp" />
-
+                    android:textSize="13sp" />
                 <!-- 7 Weekday Headers -->
                 <LinearLayout
                     android:id="@+id/weekday_header_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:paddingVertical="4dp">
-
+                    android:paddingVertical="6dp"
+                    android:background="@drawable/bg_tonal"
+                    android:layout_marginBottom="4dp">
                     <TextView
                         android:id="@+id/tv_wd_0"
                         android:layout_width="0dp"
@@ -108,9 +112,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:textColor="?attr/patroInkSecondary"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tv_wd_1"
                         android:layout_width="0dp"
@@ -118,9 +121,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:textColor="?attr/patroInkSecondary"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tv_wd_2"
                         android:layout_width="0dp"
@@ -128,9 +130,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:textColor="?attr/patroInkSecondary"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tv_wd_3"
                         android:layout_width="0dp"
@@ -138,9 +139,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:textColor="?attr/patroInkSecondary"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tv_wd_4"
                         android:layout_width="0dp"
@@ -148,9 +148,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:textColor="?attr/patroInkSecondary"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tv_wd_5"
                         android:layout_width="0dp"
@@ -158,9 +157,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:textColor="?attr/patroInkSecondary"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tv_wd_6"
                         android:layout_width="0dp"
@@ -168,17 +166,15 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:textColor="?attr/patroAccentCrimson"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
-
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rv_calendar_grid"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false" />
             </LinearLayout>
-
             <!-- Selected Day Detail Card -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -187,43 +183,16 @@
                 android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tv_selected_bs"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="१० पुष २०८३"
-                            android:textColor="?attr/patroInkPrimary"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tv_selected_ad_weekday"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="शुक्रबार • 25 December 2026"
-                            android:textColor="?attr/patroAccentGold"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_add_day_event"
                         style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:focusable="true"
                         android:insetTop="0dp"
@@ -232,63 +201,69 @@
                         android:paddingHorizontal="10dp"
                         android:text="+ कार्यक्रम"
                         android:textColor="?attr/patroInkPrimary"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         app:backgroundTint="?attr/patroBgCardElevated"
-                        app:cornerRadius="18dp" />
-
+                        app:cornerRadius="18dp"
+                        android:minHeight="48dp"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
+                        android:layout_weight="1"
+                        app:icon="@drawable/ic_add"
+                        app:iconGravity="textStart" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_share_day_card"
                         style="@style/Widget.Material3.Button"
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
                         android:focusable="true"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:paddingHorizontal="12dp"
                         android:text="सेयर"
-                        android:textSize="12sp"
-                        app:backgroundTint="?attr/patroAccentCrimson"
-                        app:cornerRadius="18dp" />
+                        android:textSize="13sp"
+                        app:backgroundTint="?attr/colorPrimary"
+                        app:cornerRadius="18dp"
+                        android:minHeight="48dp"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
+                        android:layout_weight="1"
+                        app:icon="@drawable/ic_share"
+                        app:iconGravity="textStart" />
                 </LinearLayout>
-
                 <TextView
                     android:id="@+id/tv_day_holidays"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="?attr/patroFocusableDrawable"
+                    android:background="@drawable/bg_tonal"
                     android:padding="10dp"
                     android:textColor="?attr/patroAccentCrimson"
-                    android:textSize="13sp"
+                    android:textSize="14sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
-
                 <TextView
                     android:id="@+id/tv_day_personal_events"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="?attr/patroFocusableDrawable"
+                    android:background="@drawable/bg_tonal"
                     android:padding="10dp"
                     android:textColor="?attr/patroAccentTeal"
-                    android:textSize="13sp"
+                    android:textSize="14sp"
                     android:visibility="gone" />
-
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginVertical="10dp"
                     android:background="?attr/patroBorderGlass" />
-
                 <TextView
                     android:id="@+id/tv_day_panchang_summary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:lineSpacingExtra="4dp"
+                    android:lineSpacingExtra="7dp"
                     android:textColor="?attr/patroInkPrimary"
-                    android:textSize="13sp" />
-
+                    android:textSize="15sp" />
                 <TextView
                     android:id="@+id/tv_day_alerts_summary"
                     android:layout_width="match_parent"
@@ -296,7 +271,7 @@
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="3dp"
                     android:textColor="?attr/patroAccentGold"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

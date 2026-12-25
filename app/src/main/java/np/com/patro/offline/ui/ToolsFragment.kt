@@ -86,6 +86,7 @@ class ToolsFragment : Fragment() {
 
         binding.btnConvertNow.setOnClickListener { performDateConversion() }
         binding.btnOpenConvertedInCal.setOnClickListener {
+            performDateConversion()
             lastConvertedBs?.let { host?.selectDate(it, switchToCalendar = true) }
         }
         binding.btnCalcDiff.setOnClickListener { performDateDifference() }
@@ -126,12 +127,14 @@ class ToolsFragment : Fragment() {
         populateMonthSpinner()
         refreshGunaSpinners()
         performDateConversion()
-        performDateDifference()
+        if (binding.etDiffFromY.text.isNotBlank()) performDateDifference()
+        else binding.tvDiffResult.visibility = View.GONE
         performGunaMilan()
     }
 
     private fun populateMonthSpinner() {
-        val prevSel = binding.spConvMonth.selectedItemPosition.coerceIn(0, 11)
+        val prevSel = binding.spConvMonth.selectedItemPosition.takeIf { it in 0..11 }
+            ?: (BsCalendarEngine.todayBsInNepal().month - 1)
         val items = (0 until 12).map { i ->
             if (isBsToAd) {
                 if (currentIsNp) NepaliNumerals.BS_MONTHS_NP[i] else NepaliNumerals.BS_MONTHS_EN[i]
@@ -144,6 +147,7 @@ class ToolsFragment : Fragment() {
     }
 
     private fun performDateConversion() {
+        lastConvertedBs = null
         val y = binding.etConvYear.text.toString().trim().toIntOrNull()
         val m = binding.spConvMonth.selectedItemPosition + 1
         val d = binding.etConvDay.text.toString().trim().toIntOrNull()
@@ -209,6 +213,7 @@ class ToolsFragment : Fragment() {
     }
 
     private fun performDateDifference() {
+        binding.tvDiffResult.visibility = View.VISIBLE
         val fy = binding.etDiffFromY.text.toString().trim().toIntOrNull()
         val fm = binding.etDiffFromM.text.toString().trim().toIntOrNull()
         val fd = binding.etDiffFromD.text.toString().trim().toIntOrNull()
