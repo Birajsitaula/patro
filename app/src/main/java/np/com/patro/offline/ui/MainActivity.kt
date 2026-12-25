@@ -192,11 +192,11 @@ class MainActivity : AppCompatActivity(), PatroHost {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 _uiState.collect { state ->
                     val isNp = state.isNepali
-                    binding.tvAppTitle.text = if (isNp) "नेपाली पात्रो" else "Nepali Patro"
+                    binding.tvAppTitle.text = "MitiSutra"
                     binding.tvAppSubtitle.text = if (isNp) {
-                        "१००% अफलाइन • NST +०५:४५"
+                        "अफलाइन नेपाली पात्रो • NST +०५:४५"
                     } else {
-                        "100% Offline • NST +05:45"
+                        "Offline Nepali Patro • NST +05:45"
                     }
                     binding.btnLangToggle.text = if (isNp) "EN" else "नेपाली"
                     binding.btnThemeToggle.text =
@@ -303,11 +303,11 @@ class MainActivity : AppCompatActivity(), PatroHost {
                     themeMode = state.themeMode
                 )
             }
-            val title = if (isNp) "नेपाली पात्रो कार्ड सेयर गर्नुहोस्" else "Share Patro Card"
+            val title = if (isNp) "MitiSutra पात्रो कार्ड सेयर गर्नुहोस्" else "Share MitiSutra Card"
             val caption = if (isNp) {
-                "${NepaliNumerals.formatBsDate(bsDate, true)} — नेपाली पात्रो"
+                "${NepaliNumerals.formatBsDate(bsDate, true)} — MitiSutra"
             } else {
-                "${NepaliNumerals.formatBsDate(bsDate, false)} — Nepali Patro"
+                "${NepaliNumerals.formatBsDate(bsDate, false)} — MitiSutra"
             }
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/png"

@@ -18,7 +18,7 @@
             android:layout_height="match_parent"
             android:layout_marginEnd="10dp"
             android:layout_weight="1.15"
-            android:background="@drawable/bg_glass_card"
+            android:background="?attr/patroCardDrawable"
             android:orientation="vertical"
             android:padding="12dp">
 
@@ -32,7 +32,7 @@
                     android:id="@+id/btn_prev_month"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_focusable_card"
+                    android:background="?attr/patroFocusableDrawable"
                     android:contentDescription="Previous Month"
                     android:focusable="true"
                     android:padding="8dp"
@@ -73,7 +73,7 @@
                     android:id="@+id/btn_next_month"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_focusable_card"
+                    android:background="?attr/patroFocusableDrawable"
                     android:contentDescription="Next Month"
                     android:focusable="true"
                     android:padding="8dp"
@@ -124,7 +124,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_glass_card"
+                android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -186,7 +186,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_focusable_card"
+                    android:background="?attr/patroFocusableDrawable"
                     android:padding="10dp"
                     android:textColor="?attr/patroAccentCrimson"
                     android:textSize="13sp"
@@ -198,7 +198,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_focusable_card"
+                    android:background="?attr/patroFocusableDrawable"
                     android:padding="10dp"
                     android:textColor="?attr/patroAccentTeal"
                     android:textSize="13sp"

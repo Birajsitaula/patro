@@ -53,7 +53,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_glass_card"
+                android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
 
@@ -105,7 +105,7 @@
                         android:layout_height="44dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1.1"
-                        android:background="@drawable/bg_focusable_card"
+                        android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="Year"
                         android:inputType="number"
@@ -120,14 +120,14 @@
                         android:layout_height="44dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1.5"
-                        android:background="@drawable/bg_focusable_card" />
+                        android:background="?attr/patroFocusableDrawable" />
 
                     <EditText
                         android:id="@+id/et_conv_day"
                         android:layout_width="0dp"
                         android:layout_height="44dp"
                         android:layout_weight="0.8"
-                        android:background="@drawable/bg_focusable_card"
+                        android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="Day"
                         android:inputType="number"
@@ -168,7 +168,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_focusable_card"
+                    android:background="?attr/patroFocusableDrawable"
                     android:lineSpacingExtra="4dp"
                     android:padding="12dp"
                     android:textColor="?attr/patroInkPrimary"
@@ -180,7 +180,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_glass_card"
+                android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
 
@@ -212,7 +212,7 @@
                         android:layout_height="42dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_focusable_card"
+                        android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="BS Year"
                         android:inputType="number"
@@ -226,7 +226,7 @@
                         android:layout_height="42dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="0.8"
-                        android:background="@drawable/bg_focusable_card"
+                        android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="M"
                         android:inputType="number"
@@ -239,7 +239,7 @@
                         android:layout_width="0dp"
                         android:layout_height="42dp"
                         android:layout_weight="0.8"
-                        android:background="@drawable/bg_focusable_card"
+                        android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="D"
                         android:inputType="number"
@@ -268,7 +268,7 @@
                         android:layout_height="42dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_focusable_card"
+                        android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="BS Year"
                         android:inputType="number"
@@ -281,7 +281,7 @@
                         android:layout_height="42dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="0.8"
-                        android:background="@drawable/bg_focusable_card"
+                        android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="M"
                         android:inputType="number"
@@ -293,7 +293,7 @@
                         android:layout_width="0dp"
                         android:layout_height="42dp"
                         android:layout_weight="0.8"
-                        android:background="@drawable/bg_focusable_card"
+                        android:background="?attr/patroFocusableDrawable"
                         android:gravity="center"
                         android:hint="D"
                         android:inputType="number"
@@ -316,7 +316,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_focusable_card"
+                    android:background="?attr/patroFocusableDrawable"
                     android:lineSpacingExtra="4dp"
                     android:padding="12dp"
                     android:textColor="?attr/patroInkPrimary"
@@ -336,7 +336,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_glass_card"
+                android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
 
@@ -362,7 +362,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="42dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_focusable_card"
+                    android:background="?attr/patroFocusableDrawable"
                     android:hint="Groom Name (optional, e.g. Ram)"
                     android:inputType="textPersonName"
                     android:paddingHorizontal="10dp"
@@ -382,14 +382,14 @@
                         android:layout_height="44dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="2"
-                        android:background="@drawable/bg_focusable_card" />
+                        android:background="?attr/patroFocusableDrawable" />
 
                     <Spinner
                         android:id="@+id/sp_groom_pada"
                         android:layout_width="0dp"
                         android:layout_height="44dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_focusable_card" />
+                        android:background="?attr/patroFocusableDrawable" />
                 </LinearLayout>
 
                 <TextView
@@ -406,7 +406,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="42dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_focusable_card"
+                    android:background="?attr/patroFocusableDrawable"
                     android:hint="Bride Name (optional, e.g. Sita)"
                     android:inputType="textPersonName"
                     android:paddingHorizontal="10dp"
@@ -426,14 +426,14 @@
                         android:layout_height="44dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="2"
-                        android:background="@drawable/bg_focusable_card" />
+                        android:background="?attr/patroFocusableDrawable" />
 
                     <Spinner
                         android:id="@+id/sp_bride_pada"
                         android:layout_width="0dp"
                         android:layout_height="44dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_focusable_card" />
+                        android:background="?attr/patroFocusableDrawable" />
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
@@ -452,7 +452,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_glass_card"
+                android:background="?attr/patroCardDrawable"
                 android:orientation="vertical"
                 android:padding="14dp">
 

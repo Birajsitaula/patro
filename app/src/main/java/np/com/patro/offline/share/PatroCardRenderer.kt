@@ -90,7 +90,7 @@ object PatroCardRenderer {
             color = accentPaint.color
             textSize = 36f
         }
-        val appTitle = if (isNpOrEn(isNepali)) "नेपाली पात्रो तथा पञ्चाङ्ग" else "NEPALI PATRO & PANCHANG"
+        val appTitle = if (isNpOrEn(isNepali)) "MitiSutra • पञ्चाङ्ग तथा पात्रो" else "MITISUTRA • PATRO & PANCHANG"
         canvas.drawText(appTitle, 108f, 136f, textPaint)
 
         val cityPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -254,9 +254,9 @@ object PatroCardRenderer {
             textAlign = Paint.Align.CENTER
         }
         val footText = if (isNepali) {
-            "१००% अफलाइन नेपाली पात्रो • नेपाल मानक समय (UTC+०५:४५)"
+            "MitiSutra • १००% अफलाइन नेपाली पात्रो (UTC+०५:४५)"
         } else {
-            "100% Offline Nepali Patro • Nepal Standard Time (UTC+05:45)"
+            "MitiSutra • 100% Offline Nepali Patro (UTC+05:45)"
         }
         canvas.drawText(footText, width / 2f, height - 86f, footNotePaint)
 

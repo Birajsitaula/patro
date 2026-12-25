@@ -13,4 +13,7 @@
     <attr name="patroTodayBg" format="color" />
     <attr name="patroCellDefaultBg" format="color" />
     <attr name="patroFocusRing" format="color" />
+    <attr name="patroCardDrawable" format="reference" />
+    <attr name="patroFocusableDrawable" format="reference" />
+    <attr name="patroCellDrawable" format="reference" />
 </resources>

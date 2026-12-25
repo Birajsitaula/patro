@@ -14,7 +14,7 @@
             android:id="@+id/et_event_title"
             android:layout_width="match_parent"
             android:layout_height="46dp"
-            android:background="@drawable/bg_focusable_card"
+            android:background="?attr/patroFocusableDrawable"
             android:hint="Title / शीर्षक"
             android:inputType="textCapSentences"
             android:paddingHorizontal="12dp"
@@ -26,7 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="72dp"
             android:layout_marginTop="10dp"
-            android:background="@drawable/bg_focusable_card"
+            android:background="?attr/patroFocusableDrawable"
             android:gravity="top|start"
             android:hint="Notes / टिप्पणी"
             android:inputType="textMultiLine|textCapSentences"
@@ -48,7 +48,7 @@
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layout_marginTop="4dp"
-            android:background="@drawable/bg_focusable_card" />
+            android:background="?attr/patroFocusableDrawable" />
 
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggle_event_cal_sys"
@@ -88,7 +88,7 @@
                 android:layout_height="44dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1.1"
-                android:background="@drawable/bg_focusable_card"
+                android:background="?attr/patroFocusableDrawable"
                 android:gravity="center"
                 android:hint="Year"
                 android:inputType="number"
@@ -100,7 +100,7 @@
                 android:layout_height="44dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="0.9"
-                android:background="@drawable/bg_focusable_card"
+                android:background="?attr/patroFocusableDrawable"
                 android:gravity="center"
                 android:hint="Month (1-12)"
                 android:inputType="number"
@@ -111,7 +111,7 @@
                 android:layout_width="0dp"
                 android:layout_height="44dp"
                 android:layout_weight="0.9"
-                android:background="@drawable/bg_focusable_card"
+                android:background="?attr/patroFocusableDrawable"
                 android:gravity="center"
                 android:hint="Day"
                 android:inputType="number"
@@ -132,7 +132,7 @@
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layout_marginTop="4dp"
-            android:background="@drawable/bg_focusable_card" />
+            android:background="?attr/patroFocusableDrawable" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -163,6 +163,6 @@
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layout_marginTop="8dp"
-            android:background="@drawable/bg_focusable_card" />
+            android:background="?attr/patroFocusableDrawable" />
     </LinearLayout>
 </ScrollView>

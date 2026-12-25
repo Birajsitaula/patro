@@ -205,7 +205,6 @@ class CalendarFragment : Fragment() {
 
         // Build 42-cell grid
         val leadingBlanks = BsCalendarEngine.weekdayIndex(firstAd) // 0=Sun..6=Sat
-        val officialMonthMap = officialRepo.getEntriesInBsMonth(displayedYear, displayedMonth)
         val personalMonthMap = eventRepo.getEventsInBsMonth(displayedYear, displayedMonth)
 
         val cells = ArrayList<CalendarCell>(42)
@@ -220,11 +219,7 @@ class CalendarFragment : Fragment() {
             val inCurrent = cellBs.year == displayedYear && cellBs.month == displayedMonth
 
             val panchang = PanchangEngine.calculateForDate(cellBs, state.city, isNp)
-            val officialEntries = if (inCurrent) {
-                officialMonthMap[cellBs.day].orEmpty()
-            } else {
-                officialRepo.getEntriesForDate(cellBs, cellAd, panchang)
-            }
+            val officialEntries = officialRepo.getEntriesForDate(cellBs, cellAd, panchang)
             val personalEvents = if (inCurrent) {
                 personalMonthMap[cellBs.day].orEmpty()
             } else {

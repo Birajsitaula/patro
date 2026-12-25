@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">नेपाली पात्रो</string>
-    <string name="widget_name">नेपाली पात्रो विजेट</string>
-    <string name="widget_description">Offline Nepali BS date, Tithi, Sunrise &amp; upcoming holiday</string>
+    <string name="app_name">MitiSutra</string>
+    <string name="widget_name">MitiSutra Patro</string>
+    <string name="widget_description">MitiSutra offline Nepali BS date, Tithi, Sunrise &amp; upcoming holiday</string>
 </resources>

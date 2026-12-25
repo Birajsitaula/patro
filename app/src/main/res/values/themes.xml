@@ -28,6 +28,9 @@
         <item name="patroTodayBg">@color/dark_today_bg</item>
         <item name="patroCellDefaultBg">@color/dark_cell_bg</item>
         <item name="patroFocusRing">@color/dark_focus_ring</item>
+        <item name="patroCardDrawable">@drawable/bg_glass_card_dark</item>
+        <item name="patroFocusableDrawable">@drawable/bg_focusable_card_dark</item>
+        <item name="patroCellDrawable">@drawable/bg_calendar_cell_dark</item>
     </style>
 
     <style name="Theme.Patro.LightPaper" parent="Theme.Material3.Light.NoActionBar">
@@ -59,5 +62,8 @@
         <item name="patroTodayBg">@color/light_today_bg</item>
         <item name="patroCellDefaultBg">@color/light_cell_bg</item>
         <item name="patroFocusRing">@color/light_focus_ring</item>
+        <item name="patroCardDrawable">@drawable/bg_glass_card_light</item>
+        <item name="patroFocusableDrawable">@drawable/bg_focusable_card_light</item>
+        <item name="patroCellDrawable">@drawable/bg_calendar_cell_light</item>
     </style>
 </resources>

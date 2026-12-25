@@ -114,7 +114,7 @@ class PatroWidgetProvider : AppWidgetProvider() {
                     }
                     append(if (isNp) "आगामी: $title ($whenStr)" else "Next: $title ($whenStr)")
                 } else {
-                    append(if (isNp) "नेपाली पात्रो अफलाइन" else "Nepali Patro Offline")
+                    append(if (isNp) "MitiSutra नेपाली पात्रो" else "MitiSutra Patro Offline")
                 }
             }
 
