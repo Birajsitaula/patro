@@ -10,6 +10,12 @@
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content" android:layout_height="wrap_content" />
     </LinearLayout>
+    <TextView android:id="@+id/open_radio" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="54dp" android:gravity="center_vertical"
+        android:layout_marginBottom="10dp" android:background="@drawable/bg_calendar_sky"
+        android:foreground="?attr/selectableItemBackground" android:focusable="true"
+        android:padding="12dp" android:drawableStart="@drawable/ic_radio" android:drawablePadding="14dp"
+        android:textStyle="bold" android:textSize="16sp" android:textColor="#FFFFFF" />
     <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent" android:layout_height="4dp" android:indeterminate="true" />
     <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"

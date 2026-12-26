@@ -1,5 +1,6 @@
 package np.com.patro.offline.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -38,6 +39,7 @@ class NewsFragment : Fragment(R.layout.fragment_news) {
         fun render() {
             val np = state.value.isNepali
             val current = feed
+            binding.openRadio.text = if (np) "रेडियो   •   नेपाली र हिन्दी   ›" else "Radio   •   Nepali & Hindi   ›"
             binding.newsTitle.text = if (np) "ताजा समाचार" else "Nepal news"
             binding.refresh.text = if (np) "ताजा बनाउनुहोस्" else "Refresh"
             binding.refresh.isEnabled = !loading
@@ -65,6 +67,9 @@ class NewsFragment : Fragment(R.layout.fragment_news) {
                 loading = false
                 render()
             }
+        }
+        binding.openRadio.setOnClickListener {
+            startActivity(Intent(requireContext(), RadioActivity::class.java))
         }
         binding.refresh.setOnClickListener { refresh() }
         scope.launch { state.collect { render() } }
