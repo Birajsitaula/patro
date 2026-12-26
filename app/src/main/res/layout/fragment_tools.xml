@@ -10,14 +10,29 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="14dp">
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_keyboard"
-            style="@style/Widget.Material3.Button.TonalButton"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:minHeight="52dp"
-            android:textSize="15sp" />
+            android:layout_marginBottom="8dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_keyboard"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1.45"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:minHeight="52dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_widgets"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:minHeight="52dp" />
+        </LinearLayout>
         <!-- Tool Switcher -->
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggle_tool_mode"

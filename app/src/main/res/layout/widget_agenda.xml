@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="11dp" android:background="@drawable/bg_widget_agenda">
+    <TextView style="@style/WidgetLine" android:id="@+id/widget_heading" android:textSize="16sp"
+        android:textColor="#FFD194" android:textStyle="bold" android:text="आगामी चाडपर्व र बिदा" />
+    <TextView style="@style/WidgetLine.Detail" android:id="@+id/widget_first" android:text="१५ पुष   •   तमु ल्होसार" />
+    <TextView style="@style/WidgetLine.Detail" android:id="@+id/widget_second" android:text="२७ पुष   •   पृथ्वी जयन्ती" />
+    <TextView style="@style/WidgetLine.Detail" android:id="@+id/widget_third" android:text="१ माघ   •   माघे सङ्क्रान्ति" />
+</LinearLayout>

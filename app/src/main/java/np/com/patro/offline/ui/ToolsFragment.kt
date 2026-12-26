@@ -1,6 +1,7 @@
 package np.com.patro.offline.ui
 
 import android.content.Intent
+import np.com.patro.offline.widget.showWidgetGallery
 import np.com.patro.offline.keyboard.KeyboardActivity
 import android.os.Bundle
 import android.text.Editable
@@ -50,6 +51,7 @@ class ToolsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.btnWidgets.setOnClickListener { showWidgetGallery(requireContext(), currentIsNp) }
         binding.btnKeyboard.setOnClickListener {
             startActivity(Intent(requireContext(), KeyboardActivity::class.java))
         }
@@ -110,6 +112,7 @@ class ToolsFragment : Fragment() {
     }
 
     private fun updateLabels(isNp: Boolean) {
+        binding.btnWidgets.text = if (isNp) "विजेटहरू  ›" else "Widgets  ›"
         binding.btnKeyboard.text = if (isNp) "⌨  नेपाली किबोर्ड  ›" else "⌨  Nepali keyboard  ›"
         binding.btnModeConverter.text = if (isNp) "मिति रूपान्तरण" else "Date Converter"
         binding.btnModeGuna.text = if (isNp) "कुण्डली गुण मिलान" else "Guna Milan (36)"

@@ -80,13 +80,15 @@ class MainActivity : AppCompatActivity(), PatroHost {
             val d = savedInstanceState.getInt(KEY_SEL_DAY, todayBs.day)
             if (BsCalendarEngine.isBsDateValid(y, m, d)) BsDate(y, m, d) else todayBs
         } else {
-            todayBs
+            widgetDate(intent) ?: todayBs
         }
 
         currentTabId = savedInstanceState?.getInt(KEY_TAB_ID, R.id.nav_calendar) ?: R.id.nav_calendar
         if (intent?.getIntExtra(EXTRA_TARGET_TAB, -1) == TAB_EVENTS) {
             currentTabId = R.id.nav_events
         }
+
+        if (savedInstanceState == null && intent?.action == WIDGET_PANCHANG) currentTabId = R.id.nav_panchang
 
         _uiState = MutableStateFlow(
             PatroUiState(
@@ -114,8 +116,21 @@ class MainActivity : AppCompatActivity(), PatroHost {
         PatroWidgetProvider.updateAllWidgets(this)
     }
 
+    private fun widgetDate(intent: Intent?): BsDate? {
+        if (intent?.action != WIDGET_CALENDAR && intent?.action != WIDGET_PANCHANG) return null
+        val parts = intent.getIntArrayExtra(WIDGET_DATE) ?: return null
+        if (parts.size != 3 || !BsCalendarEngine.isBsDateValid(parts[0], parts[1], parts[2])) return null
+        return BsDate(parts[0], parts[1], parts[2])
+    }
+
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
+        widgetDate(intent)?.let {
+            selectDate(it, switchToCalendar = false)
+            val tab = if (intent?.action == WIDGET_PANCHANG) R.id.nav_panchang else R.id.nav_calendar
+            if (tab != currentTabId) switchTab(tab)
+            return
+        }
         if (intent?.getIntExtra(EXTRA_TARGET_TAB, -1) == TAB_EVENTS) {
             switchTab(R.id.nav_events)
         }
@@ -353,6 +368,9 @@ class MainActivity : AppCompatActivity(), PatroHost {
     }
 
     companion object {
+        const val WIDGET_DATE = "widget_date"
+        const val WIDGET_PANCHANG = "np.com.patro.offline.OPEN_PANCHANG"
+        const val WIDGET_CALENDAR = "np.com.patro.offline.OPEN_CALENDAR"
         const val EXTRA_TARGET_TAB = "extra_target_tab"
         const val TAB_EVENTS = 3
         private const val KEY_TAB_ID = "tab_id"

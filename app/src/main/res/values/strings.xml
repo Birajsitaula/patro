@@ -4,4 +4,12 @@
     <string name="widget_name">MitiSutra Patro</string>
     <string name="widget_description">MitiSutra offline Nepali BS date, Tithi, Sunrise &amp; upcoming holiday</string>
     <string name="keyboard_name">MitiSutra नेपाली</string>
+    <string name="widget_month_name">महिना • Month</string>
+    <string name="widget_month_description">Full Nepali calendar with holidays and month controls</string>
+    <string name="widget_mini_name">मिति र तिथि • Date</string>
+    <string name="widget_mini_description">Today’s Nepali date and lunar day</string>
+    <string name="widget_daily_name">पञ्चाङ्ग • Panchang</string>
+    <string name="widget_daily_description">Tithi, nakshatra, yoga, karana, Moon sign and solar times</string>
+    <string name="widget_agenda_name">चाडपर्व • Festivals</string>
+    <string name="widget_agenda_description">Next three festivals and holidays</string>
 </resources>

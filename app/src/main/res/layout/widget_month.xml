@@ -1,0 +1,78 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_month" android:orientation="vertical" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical">
+        <TextView style="@style/WidgetLine" android:id="@+id/widget_prev" android:text="‹"
+            android:layout_width="38dp" android:layout_height="match_parent" android:gravity="center" android:textSize="26sp" />
+        <TextView style="@style/WidgetLine" android:id="@+id/widget_heading" android:text="पुष २०८३"
+            android:layout_width="0dp" android:layout_weight="1" android:textStyle="bold" android:gravity="center"
+            android:textColor="#FBE3AD" android:textSize="17sp" />
+        <TextView style="@style/WidgetLine" android:id="@+id/widget_today" android:text="आज"
+            android:layout_width="48dp" android:gravity="center" android:layout_height="match_parent" android:textColor="#86F0D4" />
+        <TextView style="@style/WidgetLine" android:id="@+id/widget_next" android:text="›"
+            android:layout_width="38dp" android:layout_height="match_parent" android:gravity="center" android:textSize="26sp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="22dp">
+        <TextView style="@style/WidgetLine.Cell.Weekday" android:id="@+id/weekday_0" android:text="आइत" android:textColor="#FF93A0" />
+        <TextView style="@style/WidgetLine.Cell.Weekday" android:id="@+id/weekday_1" android:text="सोम" />
+        <TextView style="@style/WidgetLine.Cell.Weekday" android:id="@+id/weekday_2" android:text="मंगल" />
+        <TextView style="@style/WidgetLine.Cell.Weekday" android:id="@+id/weekday_3" android:text="बुध" />
+        <TextView style="@style/WidgetLine.Cell.Weekday" android:id="@+id/weekday_4" android:text="बिही" />
+        <TextView style="@style/WidgetLine.Cell.Weekday" android:id="@+id/weekday_5" android:text="शुक्र" />
+        <TextView style="@style/WidgetLine.Cell.Weekday" android:id="@+id/weekday_6" android:text="शनि" android:textColor="#FF93A0" />
+    </LinearLayout>
+    <LinearLayout style="@style/WidgetWeek" android:id="@+id/week_0">
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_0" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_1" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_2" android:text="१" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_3" android:text="२" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_4" android:text="३" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_5" android:text="४" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_6" android:text="५" android:background="@drawable/widget_red" />
+    </LinearLayout>
+    <LinearLayout style="@style/WidgetWeek" android:id="@+id/week_1">
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_7" android:text="६" android:background="@drawable/widget_red" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_8" android:text="७" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_9" android:text="८" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_10" android:text="९" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_11" android:text="१०" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_12" android:text="११" android:background="@drawable/widget_red_today" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_13" android:text="१२" android:background="@drawable/widget_red" />
+    </LinearLayout>
+    <LinearLayout style="@style/WidgetWeek" android:id="@+id/week_2">
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_14" android:text="१३" android:background="@drawable/widget_red" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_15" android:text="१४" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_16" android:text="१५" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_17" android:text="१६" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_18" android:text="१७" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_19" android:text="१८" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_20" android:text="१९" android:background="@drawable/widget_red" />
+    </LinearLayout>
+    <LinearLayout style="@style/WidgetWeek" android:id="@+id/week_3">
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_21" android:text="२०" android:background="@drawable/widget_red" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_22" android:text="२१" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_23" android:text="२२" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_24" android:text="२३" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_25" android:text="२४" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_26" android:text="२५" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_27" android:text="२६" android:background="@drawable/widget_red" />
+    </LinearLayout>
+    <LinearLayout style="@style/WidgetWeek" android:id="@+id/week_4">
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_28" android:text="२७" android:background="@drawable/widget_red" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_29" android:text="२८" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_30" android:text="२९" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_31" android:text="३०" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_32" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_33" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_34" android:text="" />
+    </LinearLayout>
+    <LinearLayout style="@style/WidgetWeek" android:id="@+id/week_5">
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_35" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_36" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_37" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_38" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_39" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_40" android:text="" />
+        <TextView style="@style/WidgetLine.Cell" android:id="@+id/day_41" android:text="" />
+    </LinearLayout>
+</LinearLayout>

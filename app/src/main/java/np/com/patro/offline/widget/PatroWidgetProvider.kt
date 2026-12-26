@@ -48,6 +48,7 @@ class PatroWidgetProvider : AppWidgetProvider() {
         fun updateAllWidgets(context: Context) {
             val appCtx = context.applicationContext
             val manager = AppWidgetManager.getInstance(appCtx)
+            CalendarWidget.refresh(appCtx, manager)
             val component = ComponentName(appCtx, PatroWidgetProvider::class.java)
             val ids = manager.getAppWidgetIds(component)
             if (ids.isNotEmpty()) {
@@ -62,6 +63,10 @@ class PatroWidgetProvider : AppWidgetProvider() {
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int
         ) {
+            appWidgetManager.updateAppWidget(appWidgetId, card(context, appWidgetId))
+        }
+
+        internal fun card(context: Context, appWidgetId: Int): RemoteViews {
             val prefs = AppPreferences(context)
             val isNp = prefs.isNepaliLanguage
             val city = PanchangEngine.getCityById(prefs.selectedCityId)
@@ -147,7 +152,7 @@ class PatroWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_refresh_btn, refreshPi)
 
-            appWidgetManager.updateAppWidget(appWidgetId, views)
+            return views
         }
     }
 }
