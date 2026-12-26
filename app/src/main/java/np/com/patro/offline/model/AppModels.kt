@@ -120,8 +120,5 @@ data class RashifalItem(
     val chandraHouse: Int,
     val ratingStars: Int, // 1..5
     val summaryNp: String,
-    val summaryEn: String,
-    val luckyColorNp: String,
-    val luckyColorEn: String,
-    val luckyNumber: Int
+    val summaryEn: String
 )

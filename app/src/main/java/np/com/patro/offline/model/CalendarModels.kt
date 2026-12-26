@@ -37,7 +37,7 @@ data class CalendarCell(
     val adDate: AdDate,
     val inCurrentMonth: Boolean,
     val isToday: Boolean,
-    val isSaturday: Boolean,
+    val isWeekend: Boolean,
     val isPublicHoliday: Boolean,
     val isEkadashi: Boolean,
     val isPurnima: Boolean,

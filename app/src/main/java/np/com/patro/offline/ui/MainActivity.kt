@@ -179,6 +179,7 @@ class MainActivity : AppCompatActivity(), PatroHost {
             R.id.nav_panchang -> PanchangFragment()
             R.id.nav_tools -> ToolsFragment()
             R.id.nav_events -> EventsFragment()
+            R.id.nav_news -> NewsFragment()
             else -> CalendarFragment()
         }
         supportFragmentManager.beginTransaction()
@@ -218,6 +219,7 @@ class MainActivity : AppCompatActivity(), PatroHost {
             menu.findItem(R.id.nav_panchang)?.title = if (isNp) "पञ्चाङ्ग" else "Panchang"
             menu.findItem(R.id.nav_tools)?.title = if (isNp) "उपकरण" else "Tools"
             menu.findItem(R.id.nav_events)?.title = if (isNp) "कार्यक्रम" else "Events"
+            menu.findItem(R.id.nav_news)?.title = if (isNp) "समाचार" else "News"
         }
     }
 

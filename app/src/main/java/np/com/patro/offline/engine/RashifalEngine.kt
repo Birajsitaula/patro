@@ -5,20 +5,19 @@ import np.com.patro.offline.model.RashifalItem
 
 object RashifalEngine {
 
-    private val COLORS_NP = arrayOf("रातो", "सेतो", "हरियो", "चम्किलो पहेँलो", "सुन्तला", "नीलो", "गुलाबी")
-    private val COLORS_EN = arrayOf("Crimson", "Ivory White", "Emerald", "Golden Yellow", "Saffron", "Royal Blue", "Rose")
+    val dailyLinks = listOf(
+        "mesh", "brish", "mithun", "karkat", "singha", "kanya",
+        "tula", "brischik", "dhanu", "makar", "kumbha", "meen"
+    ).map { "https://www.hamropatro.com/rashifal/$it" }
 
     // Traditional Chandra Gochar house meanings (house 1..12 from natal Rashi)
     // Good houses: 1, 3, 6, 7, 10, 11; Moderate: 2, 5, 9; Caution: 4, 8, 12
     fun generateDailyRashifal(panchang: PanchangInfo): List<RashifalItem> {
         val moonRashi = panchang.chandraRashiIndex // 0..11
-        val seed = panchang.bsDate.year * 17 + panchang.bsDate.month * 31 + panchang.bsDate.day + panchang.weekdayIndex
 
         return (0 until 12).map { natalRashi ->
             val house = ((moonRashi - natalRashi + 12) % 12) + 1
             val (stars, npText, enText) = guidanceForHouse(house, panchang.weekdayIndex)
-            val colorIdx = (natalRashi + panchang.weekdayIndex + house) % COLORS_NP.size
-            val luckyNumber = ((natalRashi + house + seed) % 9) + 1
             RashifalItem(
                 rashiIndex = natalRashi,
                 rashiNp = GunaMilanEngine.RASHIS_NP[natalRashi],
@@ -26,10 +25,7 @@ object RashifalEngine {
                 chandraHouse = house,
                 ratingStars = stars,
                 summaryNp = npText,
-                summaryEn = enText,
-                luckyColorNp = COLORS_NP[colorIdx],
-                luckyColorEn = COLORS_EN[colorIdx],
-                luckyNumber = luckyNumber
+                summaryEn = enText
             )
         }
     }

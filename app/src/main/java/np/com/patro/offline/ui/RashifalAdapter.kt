@@ -36,10 +36,10 @@ class RashifalAdapter(
             b.tvRashiName.text = if (isNepali) item.rashiNp else item.rashiEn
             b.tvRashiStars.text = "★".repeat(item.ratingStars) + "☆".repeat(5 - item.ratingStars)
             b.tvRashiSummary.text = if (isNepali) item.summaryNp else item.summaryEn
-            b.tvRashiLucky.text = if (isNepali) {
-                "शुभ रंग: ${item.luckyColorNp}  •  शुभ अंक: ${NepaliNumerals.toNepaliDigits(item.luckyNumber)}"
+            b.tvTransit.text = if (isNepali) {
+                "चन्द्रमा भाव ${NepaliNumerals.toNepaliDigits(item.chandraHouse)}  •  कार्ड सेयर गर्नुहोस्"
             } else {
-                "Lucky Color: ${item.luckyColorEn}  •  Lucky Number: ${item.luckyNumber}"
+                "Moon in house ${item.chandraHouse}  •  Share card"
             }
             b.root.setOnClickListener { onItemClick(item) }
         }

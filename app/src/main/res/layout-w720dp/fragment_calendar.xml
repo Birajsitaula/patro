@@ -103,7 +103,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:textColor="?attr/patroInkSecondary"
+                    android:textColor="?attr/patroAccentCrimson"
                     android:textSize="13sp"
                     android:textStyle="bold" />
                 <TextView

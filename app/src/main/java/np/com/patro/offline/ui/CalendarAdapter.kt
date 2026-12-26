@@ -53,6 +53,7 @@ class CalendarAdapter(
         fun bind(cell: CalendarCell) {
             val isSelected = cell.bsDate == selectedDate
             binding.root.isSelected = isSelected
+            binding.root.setBackgroundResource(if (isSelected && (cell.isWeekend || cell.isPublicHoliday)) R.drawable.bg_selected_holiday else R.drawable.bg_day)
             binding.root.isActivated = cell.isToday
             binding.root.alpha = if (cell.inCurrentMonth) 1.0f else 0.38f
 
@@ -83,7 +84,7 @@ class CalendarAdapter(
 
             val onSelected = resolveAttrColor(com.google.android.material.R.attr.colorOnPrimary)
             binding.tvAdDay.setTextColor(if (isSelected) onSelected else inkSecondary)
-            val isRedDay = cell.isSaturday || cell.isPublicHoliday
+            val isRedDay = cell.isWeekend || cell.isPublicHoliday
             binding.tvBsDay.setTextColor(
                 when {
                     isSelected -> onSelected

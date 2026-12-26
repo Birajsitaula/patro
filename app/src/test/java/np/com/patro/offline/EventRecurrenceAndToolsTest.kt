@@ -115,7 +115,8 @@ class EventRecurrenceAndToolsTest {
         for (item in rashifal) {
             assertTrue(item.ratingStars in 1..5)
             assertTrue(item.chandraHouse in 1..12)
-            assertTrue(item.luckyNumber in 1..9)
+            assertEquals(1 + (p.chandraRashiIndex - item.rashiIndex + 12) % 12, item.chandraHouse)
+            assertTrue(RashifalEngine.dailyLinks[item.rashiIndex].startsWith("https://www.hamropatro.com/rashifal/"))
             assertTrue(item.summaryNp.isNotBlank() && item.summaryEn.isNotBlank())
         }
     }

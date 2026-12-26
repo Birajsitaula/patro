@@ -247,7 +247,7 @@ class CalendarFragment : Fragment() {
                     adDate = cellAd,
                     inCurrentMonth = inCurrent,
                     isToday = cellBs == state.todayBsDate,
-                    isSaturday = panchang.weekdayIndex == 6,
+                    isWeekend = panchang.weekdayIndex == 6 || panchang.weekdayIndex == 0,
                     isPublicHoliday = isPubHol,
                     isEkadashi = panchang.isEkadashi,
                     isPurnima = panchang.isPurnima,

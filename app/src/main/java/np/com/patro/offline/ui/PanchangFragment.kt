@@ -1,6 +1,9 @@
 package np.com.patro.offline.ui
 
 import android.os.Bundle
+import android.widget.GridLayout
+import com.google.android.material.button.MaterialButton
+import np.com.patro.offline.engine.GunaMilanEngine
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -131,10 +134,30 @@ class PanchangFragment : Fragment() {
             """.trimIndent()
         }
 
+        binding.publishedTitle.text = if (isNp) "आजको राशिफल" else "Today's horoscope"
+        binding.publishedSource.text = if (isNp) "हाम्रो पात्रोमा पढ्न राशि छान्नुहोस् ↗"
+            else "Choose a sign to read Hamro Patro in Nepali ↗"
+        val signs = if (isNp) GunaMilanEngine.RASHIS_NP else GunaMilanEngine.RASHIS_EN
+        binding.signLinks.removeAllViews()
+        RashifalEngine.dailyLinks.forEachIndexed { index, url ->
+            val button = MaterialButton(requireContext(), null,
+                com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+                text = signs[index].substringAfter("(").removeSuffix(")")
+                isAllCaps = false
+                setPadding(4, paddingTop, 4, paddingBottom)
+                setOnClickListener { it.openPublisher(url, isNp) }
+            }
+            binding.signLinks.addView(button, GridLayout.LayoutParams().apply {
+                width = 0
+                columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                setMargins(6, 0, 6, 0)
+            })
+        }
+
         binding.tvRashifalSectionTitle.text = if (isNp) {
-            "दैनिक राशिफल (ट्याप गरी कार्ड सेयर गर्नुहोस्)"
+            "छानिएको दिनको चन्द्र गोचर • अफलाइन"
         } else {
-            "Daily Rashifal (Tap a sign to share card)"
+            "Moon transit for selected date • Offline"
         }
 
         val rashifal = RashifalEngine.generateDailyRashifal(p)

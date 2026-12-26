@@ -222,9 +222,9 @@ object PatroCardRenderer {
 
         if (highlightedRashi != null) {
             val rTitle = if (isNepali) {
-                "राशिफल (${highlightedRashi.rashiNp}) • शुभ अंक ${NepaliNumerals.toNepaliDigits(highlightedRashi.luckyNumber)}"
+                "चन्द्र गोचर (${highlightedRashi.rashiNp}) • भाव ${NepaliNumerals.toNepaliDigits(highlightedRashi.chandraHouse)}"
             } else {
-                "Rashifal (${highlightedRashi.rashiEn}) • Lucky #${highlightedRashi.luckyNumber}"
+                "Moon transit (${highlightedRashi.rashiEn}) • House ${highlightedRashi.chandraHouse}"
             }
             canvas.drawText(rTitle, 138f, yCursor + 54f, footerTitlePaint)
             val body = if (isNepali) highlightedRashi.summaryNp else highlightedRashi.summaryEn
@@ -254,9 +254,9 @@ object PatroCardRenderer {
             textAlign = Paint.Align.CENTER
         }
         val footText = if (isNepali) {
-            "MitiSutra • १००% अफलाइन नेपाली पात्रो (UTC+०५:४५)"
+            "MitiSutra • नेपाली पात्रो (UTC+०५:४५)"
         } else {
-            "MitiSutra • 100% Offline Nepali Patro (UTC+05:45)"
+            "MitiSutra • Nepali Patro (UTC+05:45)"
         }
         canvas.drawText(footText, width / 2f, height - 86f, footNotePaint)
 
