@@ -37,9 +37,9 @@ class RashifalAdapter(
             b.tvRashiStars.text = "★".repeat(item.ratingStars) + "☆".repeat(5 - item.ratingStars)
             b.tvRashiSummary.text = if (isNepali) item.summaryNp else item.summaryEn
             b.tvTransit.text = if (isNepali) {
-                "चन्द्रमा भाव ${NepaliNumerals.toNepaliDigits(item.chandraHouse)}  •  कार्ड सेयर गर्नुहोस्"
+                "चन्द्रमा भाव ${NepaliNumerals.toNepaliDigits(item.chandraHouse)}  •  विस्तारमा पढ्नुहोस् ›"
             } else {
-                "Moon in house ${item.chandraHouse}  •  Share card"
+                "Moon in house ${item.chandraHouse}  •  Read details ›"
             }
             b.root.setOnClickListener { onItemClick(item) }
         }

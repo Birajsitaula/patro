@@ -3,4 +3,5 @@
     <string name="app_name">MitiSutra</string>
     <string name="widget_name">MitiSutra Patro</string>
     <string name="widget_description">MitiSutra offline Nepali BS date, Tithi, Sunrise &amp; upcoming holiday</string>
+    <string name="keyboard_name">MitiSutra नेपाली</string>
 </resources>

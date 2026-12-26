@@ -52,8 +52,9 @@ class CalendarAdapter(
 
         fun bind(cell: CalendarCell) {
             val isSelected = cell.bsDate == selectedDate
+            val isRedDay = cell.isWeekend || cell.isPublicHoliday
             binding.root.isSelected = isSelected
-            binding.root.setBackgroundResource(if (isSelected && (cell.isWeekend || cell.isPublicHoliday)) R.drawable.bg_selected_holiday else R.drawable.bg_day)
+            binding.root.setBackgroundResource(if (isRedDay) R.drawable.bg_holiday else R.drawable.bg_day)
             binding.root.isActivated = cell.isToday
             binding.root.alpha = if (cell.inCurrentMonth) 1.0f else 0.38f
 
@@ -76,26 +77,27 @@ class CalendarAdapter(
                 else -> if (isNepali) cell.tithiShortNp else cell.tithiShortEn
             }
 
-            val crimson = resolveAttrColor(R.attr.patroAccentCrimson)
             val gold = resolveAttrColor(R.attr.patroAccentGold)
             val teal = resolveAttrColor(R.attr.patroAccentTeal)
             val inkPrimary = resolveAttrColor(R.attr.patroInkPrimary)
             val inkSecondary = resolveAttrColor(R.attr.patroInkSecondary)
 
-            val onSelected = resolveAttrColor(com.google.android.material.R.attr.colorOnPrimary)
-            binding.tvAdDay.setTextColor(if (isSelected) onSelected else inkSecondary)
-            val isRedDay = cell.isWeekend || cell.isPublicHoliday
+            val foreground = when {
+                isRedDay -> android.graphics.Color.WHITE
+                isSelected -> resolveAttrColor(com.google.android.material.R.attr.colorOnPrimary)
+                else -> null
+            }
+            binding.tvAdDay.setTextColor(foreground ?: inkSecondary)
             binding.tvBsDay.setTextColor(
                 when {
-                    isSelected -> onSelected
-                    isRedDay -> crimson
+                    foreground != null -> foreground
                     cell.isToday -> teal
                     else -> inkPrimary
                 }
             )
             binding.tvTithiShort.setTextColor(
                 when {
-                    isSelected -> onSelected
+                    foreground != null -> foreground
                     cell.isEkadashi || cell.isPurnima || cell.isAunsi -> gold
                     else -> inkSecondary
                 }
@@ -108,9 +110,8 @@ class CalendarAdapter(
                     shape = GradientDrawable.OVAL
                     setColor(
                         when {
-                            isSelected -> onSelected
+                            foreground != null -> foreground
                             cell.hasPersonalEvent -> teal
-                            cell.isPublicHoliday -> crimson
                             else -> gold
                         }
                     )
@@ -132,6 +133,7 @@ class CalendarAdapter(
                 append(", ")
                 append(wdName)
                 append(", ${binding.tvTithiShort.text}")
+                if (isRedDay) append(if (isNepali) ", बिदा" else ", holiday")
                 if (cell.isToday) append(if (isNepali) ", आज" else ", today")
                 if (cell.hasPersonalEvent) append(if (isNepali) ", कार्यक्रम" else ", personal event")
                 if (!descTag.isNullOrBlank()) {

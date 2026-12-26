@@ -58,7 +58,9 @@ class EventsFragment : Fragment() {
                 if (row.personalEvent != null) {
                     host?.openAddEventDialog(row.targetBsDate, row.personalEvent)
                 } else {
-                    host?.selectDate(row.targetBsDate, switchToCalendar = true)
+                    row.holiday?.let {
+                        ctx.showFestival(row.targetBsDate, listOf(it), lastState?.isNepali ?: true, host)
+                    }
                 }
             },
             onDeleteClick = { event ->
@@ -168,7 +170,7 @@ class EventsFragment : Fragment() {
             officialRepo.getUpcomingHolidaysAndFestivals(todayAd, horizonDays = 200, includeNonPublic = true)
                 .map { item ->
                     val title = if (isNp) item.entry.titleNp else item.entry.titleEn
-                    val desc = if (isNp) item.entry.descriptionNp else item.entry.descriptionEn
+                    val details = if (isNp) "विस्तारमा पढ्नुहोस्" else "Read details"
                     val daysStr = when (item.daysUntil) {
                         0L -> if (isNp) "आज" else "Today"
                         1L -> if (isNp) "भोलि" else "Tomorrow"
@@ -182,9 +184,10 @@ class EventsFragment : Fragment() {
                         badgeMonth = if (isNp) NepaliNumerals.BS_MONTHS_NP[item.bsDate.month - 1] else NepaliNumerals.BS_MONTHS_EN[item.bsDate.month - 1],
                         title = title,
                         subtitle = "${NepaliNumerals.formatBsDate(item.bsDate, isNp)} (${NepaliNumerals.formatAdDate(item.adDate, false)})",
-                        meta = "$holidayTag$daysStr${if (desc.isNotBlank()) " — $desc" else ""}",
+                        meta = "$holidayTag$daysStr • $details ›",
                         targetBsDate = item.bsDate,
-                        personalEvent = null
+                        personalEvent = null,
+                        holiday = item.entry
                     )
                 }
         }
@@ -218,5 +221,6 @@ data class EventRowUi(
     val subtitle: String,
     val meta: String,
     val targetBsDate: np.com.patro.offline.model.BsDate,
-    val personalEvent: PersonalEvent?
+    val personalEvent: PersonalEvent?,
+    val holiday: np.com.patro.offline.model.OfficialHolidayEntry? = null
 )

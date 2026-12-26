@@ -1,6 +1,6 @@
 # MitiSutra news
 
-The Android News tab reads [GET /api/news](https://mitisutra-news.vercel.app/api/news). Each article has a title, an HTTPS publisher URL and a publication time in Unix milliseconds. The app displays Nepal time and opens full articles in the browser. The response sets `partial` when a source fails or uses stale data.
+The Android News tab reads [GET /api/news](https://mitisutra-news.vercel.app/api/news). Each article has a title, an HTTPS publisher URL and a publication time in Unix milliseconds. The app displays Nepal time and opens publisher pages in a restricted in-app reader. The response sets `partial` when a source fails or uses stale data.
 
 The Vercel project `mitisutra-news` deploys only this directory. Configure `MONGODB_URI` as a sensitive production environment variable. Use a database account limited to the required reads and upserts in `mitisutra.rss_cache`. Rotate exposed credentials in Atlas, update the production variable, then redeploy. Keep credentials out of Gradle, Android resources and source control.
 

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.GridLayout
 import com.google.android.material.button.MaterialButton
 import np.com.patro.offline.engine.GunaMilanEngine
+import np.com.patro.offline.engine.TransitDetail
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -41,8 +42,18 @@ class PanchangFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         rashifalAdapter = RashifalAdapter { item ->
-            val sel = host?.uiState?.value?.selectedBsDate ?: return@RashifalAdapter
-            host?.shareDayCard(sel, item.rashiIndex)
+            val state = host?.uiState?.value ?: return@RashifalAdapter
+            val sel = state.selectedBsDate
+            requireContext().showDetails(state.isNepali,
+                title = { if (it) item.rashiNp else item.rashiEn },
+                body = { np ->
+                    val summary = if (np) item.summaryNp else item.summaryEn
+                    val label = if (np) "अफलाइन चन्द्र गोचर" else "Offline Moon transit"
+                    "$label • ${NepaliNumerals.formatBsDate(sel, np)}\n\n" +
+                        TransitDetail.explain(item.chandraHouse, np) + "\n\n$summary"
+                },
+                actionLabel = { if (it) "सेयर" else "Share" }
+            ) { host?.shareDayCard(sel, item.rashiIndex) }
         }
         binding.rvRashifal.layoutManager = LinearLayoutManager(requireContext())
         binding.rvRashifal.adapter = rashifalAdapter
@@ -135,8 +146,8 @@ class PanchangFragment : Fragment() {
         }
 
         binding.publishedTitle.text = if (isNp) "आजको राशिफल" else "Today's horoscope"
-        binding.publishedSource.text = if (isNp) "हाम्रो पात्रोमा पढ्न राशि छान्नुहोस् ↗"
-            else "Choose a sign to read Hamro Patro in Nepali ↗"
+        binding.publishedSource.text = if (isNp) "हाम्रो पात्रो • नेपालीमा पढ्न राशि छान्नुहोस्"
+            else "Hamro Patro • Choose a sign to read in Nepali"
         val signs = if (isNp) GunaMilanEngine.RASHIS_NP else GunaMilanEngine.RASHIS_EN
         binding.signLinks.removeAllViews()
         RashifalEngine.dailyLinks.forEachIndexed { index, url ->

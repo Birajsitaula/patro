@@ -1,0 +1,29 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="#AE1834" />
+            <stroke android:width="3dp" android:color="?attr/patroFocusRing" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="#99142D" />
+            <stroke android:width="3dp" android:color="#FFD27B" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item android:state_activated="true">
+        <shape>
+            <solid android:color="#BC233F" />
+            <stroke android:width="2dp" android:color="#FFB69E" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="#C3223E" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</selector>

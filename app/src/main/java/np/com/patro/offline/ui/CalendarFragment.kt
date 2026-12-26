@@ -294,12 +294,16 @@ class CalendarFragment : Fragment() {
         val holidays = officialRepo.getEntriesForDate(selBs, selAd, panchang)
         if (holidays.isNotEmpty()) {
             binding.tvDayHolidays.visibility = View.VISIBLE
+            binding.tvDayHolidays.isFocusable = true
+            binding.tvDayHolidays.setOnClickListener {
+                requireContext().showFestival(selBs, holidays, isNp, host)
+            }
             binding.tvDayHolidays.text = holidays.joinToString("\n") { entry ->
                 val title = if (isNp) entry.titleNp else entry.titleEn
                 val badge = if (entry.isPublicHoliday) {
                     if (isNp) " [सार्वजनिक बिदा]" else " [Public Holiday]"
                 } else ""
-                "★ $title$badge"
+                "★ $title$badge  ›"
             }
         } else {
             binding.tvDayHolidays.visibility = View.GONE

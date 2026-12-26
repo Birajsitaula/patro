@@ -1,13 +1,9 @@
 package np.com.patro.offline.ui
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -25,13 +21,6 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
 
-internal fun View.openPublisher(url: String, nepali: Boolean) {
-    try {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-    } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, if (nepali) "ब्राउजर भेटिएन" else "No browser installed", Toast.LENGTH_SHORT).show()
-    }
-}
 
 class NewsFragment : Fragment(R.layout.fragment_news) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -58,7 +47,7 @@ class NewsFragment : Fragment(R.layout.fragment_news) {
                 current == null -> if (np) "समाचार आएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।" else "Unable to load news. Check your connection and retry."
                 failed -> (if (np) "सुरक्षित समाचार • " else "Saved headlines • ") + date.format(current.fetched)
                 current.partial -> if (np) "केही समाचार अपडेट हुन सकेनन्।" else "Some sources could not refresh."
-                else -> if (np) "पूरा पढ्न शीर्षक थिच्नुहोस्" else "Tap a headline to read at the source"
+                else -> if (np) "पूरा पढ्न शीर्षक थिच्नुहोस्" else "Tap a headline to read the full story"
             }
             binding.articles.adapter = NewsAdapter(current?.items.orEmpty(), date, np)
         }
@@ -97,7 +86,7 @@ private class NewsAdapter(
     override fun onBindViewHolder(holder: Row, position: Int) {
         val item = items[position]
         with(holder.binding) {
-            byline.text = "${item.source}   •   ${date.format(item.published)}   ↗"
+            byline.text = "${item.source}   •   ${date.format(item.published)}   ›"
             headline.text = item.title
             root.setOnClickListener { it.openPublisher(item.url, nepali) }
         }

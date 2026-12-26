@@ -63,8 +63,8 @@ class OfficialCalendarRepository(private val context: Context) {
                     bsDay = 1,
                     titleNp = "${NepaliNumerals.BS_MONTHS_NP[bsDate.month - 1]} संक्रान्ति",
                     titleEn = "${NepaliNumerals.BS_MONTHS_EN[bsDate.month - 1]} Sankranti",
-                    descriptionNp = "सौर मास प्रारम्भ दिवस",
-                    descriptionEn = "Solar month transition day",
+                    descriptionNp = "संक्रान्ति सूर्यले एक राशिबाट अर्को राशिमा प्रवेश गर्ने समय हो। नेपाली सौर पात्रोमा यस दिनबाट नयाँ महिना सुरु हुन्छ।",
+                    descriptionEn = "Sankranti marks the passage of the Sun from one zodiac sign to the next. It begins a new month in the Nepali solar calendar.",
                     category = "OBSERVANCE",
                     isPublicHoliday = false
                 )
@@ -81,8 +81,8 @@ class OfficialCalendarRepository(private val context: Context) {
                         bsDay = bsDate.day,
                         titleNp = "${panchang.lunarMonthNp} ${panchang.pakshaNp} एकादशी व्रत",
                         titleEn = "${panchang.lunarMonthEn} ${panchang.pakshaEn} Ekadashi Vrata",
-                        descriptionNp = "हरि स्मरण तथा एकादशी उपवास दिवस",
-                        descriptionEn = "Fasting & spiritual observance day",
+                        descriptionNp = "चन्द्रमासको प्रत्येक पक्षको एघारौँ तिथिलाई एकादशी भनिन्छ। यस दिन धेरै भक्तजन विष्णुको पूजा, भजन र व्रत गर्छन्।",
+                        descriptionEn = "Ekadashi is the eleventh lunar day of each half of the lunar month. Many devotees honour Vishnu through prayer, singing and fasting.",
                         category = "VRATA",
                         isPublicHoliday = false
                     )
@@ -96,8 +96,8 @@ class OfficialCalendarRepository(private val context: Context) {
                         bsDay = bsDate.day,
                         titleNp = "${panchang.lunarMonthNp} पूर्णिमा",
                         titleEn = "${panchang.lunarMonthEn} Purnima",
-                        descriptionNp = "शुक्ल पक्ष पूर्ण चन्द्र दिवस",
-                        descriptionEn = "Full Moon day",
+                        descriptionNp = "शुक्ल पक्षको अन्तिम तिथिमा चन्द्रमा पूर्ण देखिन्छ। ठाउँ र परम्पराअनुसार पूर्णिमामा पूजा, तीर्थस्नान र दान गर्ने चलन छ।",
+                        descriptionEn = "Purnima closes the waxing half of the lunar month. Families may mark the full moon with prayers, ritual bathing or charitable gifts.",
                         category = "VRATA",
                         isPublicHoliday = false
                     )
@@ -111,8 +111,8 @@ class OfficialCalendarRepository(private val context: Context) {
                         bsDay = bsDate.day,
                         titleNp = "${panchang.lunarMonthNp} औंसी (अमावस्या)",
                         titleEn = "${panchang.lunarMonthEn} Aunsi (New Moon)",
-                        descriptionNp = "पितृ तर्पण तथा स्नान-दान दिवस",
-                        descriptionEn = "New Moon observance day",
+                        descriptionNp = "औंसी कृष्ण पक्षको अन्तिम तिथि हो। यस समय रातमा चन्द्रमा देखिँदैन। धेरै परिवारले पितृको सम्झनामा तर्पण वा दान गर्छन्।",
+                        descriptionEn = "Aunsi ends the waning half of the lunar month, when the Moon is not visible in the night sky. Many families remember their ancestors with offerings of water or gifts to others.",
                         category = "VRATA",
                         isPublicHoliday = false
                     )

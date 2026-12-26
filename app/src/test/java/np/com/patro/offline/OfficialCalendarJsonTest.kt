@@ -28,6 +28,8 @@ class OfficialCalendarJsonTest {
             assertFalse("Blank titleNp for ${entry.id}", entry.titleNp.isBlank())
             assertFalse("Blank titleEn for ${entry.id}", entry.titleEn.isBlank())
 
+            assertTrue("Missing Nepali details: ${entry.id}", entry.descriptionNp.length > 80)
+            assertTrue("Missing English details: ${entry.id}", entry.descriptionEn.length > 80)
             val hasBs = entry.bsMonth > 0 && entry.bsDay > 0
             val hasAd = entry.adMonth > 0 && entry.adDay > 0
             assertTrue("Entry ${entry.id} must specify BS or AD date", hasBs || hasAd)

@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/patroBgRoot" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="?attr/patroBgSurface" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/close_reader" android:layout_width="48dp"
+            android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_chevron_left" android:tint="?attr/patroInkPrimary" />
+        <TextView android:id="@+id/source" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:textSize="17sp" android:textStyle="bold"
+            android:textColor="?attr/patroInkPrimary" />
+        <Button android:id="@+id/zoom" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="A+" android:minWidth="56dp" />
+        <ImageButton android:id="@+id/reload" android:layout_width="48dp"
+            android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_refresh" android:tint="?attr/patroInkPrimary" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/loading" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="4dp" android:indeterminate="true" />
+    <TextView android:id="@+id/problem" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="20dp" android:textSize="16sp"
+        android:textColor="?attr/patroInkPrimary" android:accessibilityLiveRegion="polite"
+        android:visibility="gone" />
+    <WebView android:id="@+id/page" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>
