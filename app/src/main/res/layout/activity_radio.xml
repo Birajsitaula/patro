@@ -29,4 +29,26 @@
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/stations"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:scrollbars="vertical"/>
+    <LinearLayout android:id="@+id/player_bar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:gravity="center_vertical" android:background="@drawable/bg_calendar_sky"
+        android:paddingStart="14dp" android:paddingEnd="6dp" android:paddingTop="8dp"
+        android:paddingBottom="8dp" android:visibility="gone">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/playing_name" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="16sp" android:textStyle="bold"
+                android:ellipsize="marquee" android:singleLine="true" android:textColor="#FFFFFF" />
+            <TextView android:id="@+id/play_status" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#FFD88A"
+                android:accessibilityLiveRegion="polite" />
+        </LinearLayout>
+        <ImageButton android:id="@+id/toggle_play" android:layout_width="52dp" android:layout_height="52dp"
+            android:background="?attr/selectableItemBackgroundBorderless" app:tint="#FFFFFF" />
+        <ImageButton android:id="@+id/next_station" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_media_next"
+            app:tint="#FFFFFF" />
+        <ImageButton android:id="@+id/stop_radio" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_radio_stop" />
+    </LinearLayout>
 </LinearLayout>

@@ -1,10 +1,10 @@
 package np.com.patro.offline.data
 
+import android.content.Context
+
 internal data class Station(val id: String, val name: String, val local: String, val subtitle: String,
-    val province: Int = 0, val page: String? = null
+    val province: Int = 0, val streams: List<String> = emptyList()
 ) {
-    val url get() = page?.let { "https://www.hamropatro.com/radio/$it" }
-        ?: "https://onlineradiobox.com/$id/"
     val searchText = searchable("$name $local $subtitle")
 }
 
@@ -29,7 +29,7 @@ internal object Radio {
         Station("np/cinkhabar", "CIN Khabar", "सीआईएन खबर", "Patan"),
         Station("np/classic", "Classic FM", "क्लासिक एफएम", "Kathmandu • FM 101.2"),
         Station("in/airgold", "AIR FM Gold", "आकाशवाणी एफएम गोल्ड", "Delhi • FM 100.1"),
-        Station("in/meethimirchi", "Meethi Mirchi", "मीठी मिर्ची", "Mumbai"),
+        Station("in/clubmirchi", "Club Mirchi", "क्लब मिर्ची", "Mumbai"),
         Station("in/radiocity", "Radio City", "रेडियो सिटी", "Patna • FM 91.1"),
         Station("in/retrobollywood", "Radio Retro Bollywood", "रेट्रो बॉलीवुड", "Gulbarga"),
         Station("in/hitsofbollywood", "Hits of Bollywood", "हिट्स ऑफ बॉलीवुड", "Mumbai"),
@@ -45,26 +45,45 @@ internal object Radio {
     val provinces = listOf("All provinces", "Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim")
     val provincesNp = listOf("सबै प्रदेश", "कोशी", "मधेस", "बागमती", "गण्डकी", "लुम्बिनी", "कर्णाली", "सुदूरपश्चिम")
 
-    // Retain the original page and favorite key for each overlapping station.
+    // Retain the original favorite key for each overlapping station.
     private val existing = mapOf(
         "154" to "np/nepal", "37" to "np/kantipur", "32" to "np/ujyaalo90network",
         "38" to "np/kalika", "9" to "np/image979", "16" to "np/audio",
         "34" to "np/annapurnanepal", "3" to "np/capital", "5630818481340416" to "np/cinkhabar"
     )
 
-    fun load(lines: Sequence<String>): List<Station> {
+    @Volatile private var cached: List<Station>? = null
+    fun directory(context: Context): List<Station> = cached ?: synchronized(this) {
+        cached ?: context.assets.open("nepal_radio.tsv").bufferedReader().useLines { nepal ->
+            context.assets.open("radio_extra.tsv").bufferedReader().useLines { extra ->
+                load(nepal, extra)
+            }
+        }.also { cached = it }
+    }
+
+    fun load(lines: Sequence<String>, additional: Sequence<String>): List<Station> {
+        val feeds = additional.associate { line ->
+            val fields = line.split('\t')
+            fields.first() to fields.drop(1)
+        }.toMutableMap()
         val extra = lines.mapNotNull { line ->
             val fields = line.split('\t')
             val key = fields[0]
-            if (key in existing) return@mapNotNull null
+            val streams = fields.drop(5)
+            existing[key]?.let {
+                feeds[it] = streams
+                return@mapNotNull null
+            }
             val province = fields[1].toInt()
             val name = fields[2]
             val detail = listOf(fields[3], fields[4], provinces[province])
                 .filter { it.isNotBlank() && !name.contains(it, ignoreCase = true) }
                 .joinToString(" • ")
-            Station("np/hp$key", name, name, detail, province, fields[5])
+            Station("np/hp$key", name, name, detail, province, streams)
         }.sortedBy { it.name.lowercase() }.toList()
-        return original.map { if (it.id.startsWith("np/")) it.copy(province = 3) else it } + extra
+        return original.map {
+            it.copy(province = if (it.id.startsWith("np/")) 3 else 0, streams = feeds.getValue(it.id))
+        } + extra
     }
 
     fun list(all: List<Station>, filter: Filter, saved: Set<String>, query: String = "", province: Int = 0): List<Station> {

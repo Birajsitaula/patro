@@ -15,7 +15,12 @@
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
     <application
+        android:networkSecurityConfig="@xml/radio_network"
         android:allowBackup="true"
         android:banner="@drawable/tv_banner"
         android:icon="@mipmap/mitisutra"
@@ -25,7 +30,13 @@
         android:theme="@style/Theme.Patro.DarkFloodlight">
 
         <activity android:name=".keyboard.KeyboardActivity" android:exported="false" />
-        <activity android:name=".ui.RadioActivity" android:exported="false" />
+        <service android:name=".ui.RadioService" android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+        <activity android:launchMode="singleTop" android:name=".ui.RadioActivity" android:exported="false" />
         <activity android:name=".ui.ReaderActivity" android:exported="false" />
         <activity
             android:name=".ui.MainActivity"

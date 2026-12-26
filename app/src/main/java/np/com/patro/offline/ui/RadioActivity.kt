@@ -1,10 +1,13 @@
 package np.com.patro.offline.ui
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.net.Uri
+import android.content.ComponentName
+import androidx.core.content.ContextCompat
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import com.google.common.util.concurrent.ListenableFuture
 import android.os.Bundle
-import android.widget.Toast
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.view.View
@@ -35,6 +38,12 @@ class RadioActivity : AppCompatActivity() {
     private var all: List<Station>? = null
     private var filter = Radio.Filter.NEPALI
     private val rows = StationAdapter()
+    private var connection: ListenableFuture<MediaController>? = null
+    private var controller: MediaController? = null
+    private var activeId: String? = null
+    private val listener = object : Player.Listener {
+        override fun onEvents(player: Player, events: Player.Events) = updatePlayer()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val app = AppPreferences(this)
@@ -50,6 +59,17 @@ class RadioActivity : AppCompatActivity() {
         binding.stations.adapter = rows
         binding.stations.itemAnimator = null
         rows.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
+        binding.playingName.isSelected = true
+        binding.togglePlay.setOnClickListener { controller?.currentMediaItem?.let { toggle(it.mediaId) } }
+        binding.stopRadio.contentDescription = if (np) "बन्द गर्नुहोस्" else "Stop"
+        binding.stopRadio.setOnClickListener {
+            controller?.apply { stop(); clearMediaItems() }
+        }
+        binding.nextStation.contentDescription = if (np) "अर्को स्टेशन" else "Next station"
+        binding.nextStation.setOnClickListener {
+            val list = rows.items
+            if (list.isNotEmpty()) tune(list[(list.indexOfFirst { it.id == activeId } + 1) % list.size].id)
+        }
         binding.search.hint = if (np) "नाम, ठाउँ वा FM" else "Name, place or FM"
         binding.search.doAfterTextChanged { render() }
         binding.province.prompt = if (np) "प्रदेश छान्नुहोस्" else "Choose province"
@@ -64,7 +84,7 @@ class RadioActivity : AppCompatActivity() {
         }
         lifecycleScope.launch {
             all = withContext(Dispatchers.IO) {
-                assets.open("nepal_radio.tsv").bufferedReader().useLines { Radio.load(it) }
+                Radio.directory(applicationContext)
             }
             render()
         }
@@ -96,9 +116,11 @@ class RadioActivity : AppCompatActivity() {
             filter == Radio.Filter.SAVED && saved.isEmpty() ->
                 if (np) "मनपर्ने स्टेशन थप्न ☆ थिच्नुहोस्।" else "Tap ☆ beside a station to save it here."
             stations.isEmpty() -> if (np) "स्टेशन भेटिएन। खोजी बदल्नुहोस्।" else "No stations found. Try a different search."
-            np -> "सुन्न स्टेशन छानेर खुलेको पेजमा ▶ थिच्नुहोस्।"
-            else -> "Choose a station, then tap ▶ on its page to listen."
+            controller == null -> if (np) "प्लेयर तयार हुँदैछ…" else "Connecting player…"
+            np -> "सुन्न स्टेशन थिच्नुहोस्। इन्टरनेट चाहिन्छ।"
+            else -> "Tap a station to listen. Internet required."
         }
+        binding.nextStation.isEnabled = stations.isNotEmpty()
         rows.items = stations
         rows.notifyDataSetChanged()
         if (reset) binding.stations.scrollToPosition(0)
@@ -118,7 +140,11 @@ class RadioActivity : AppCompatActivity() {
             val title = if (np) station.local else station.name
             row.stationName.text = title
             row.location.text = station.subtitle
-            row.open.setOnClickListener { openStation(station) }
+            val active = station.id == activeId
+            row.indicator.text = if (active && controller?.isPlaying == true) "Ⅱ" else "▶"
+            row.stationName.setTextColor(if (active) com.google.android.material.color.MaterialColors.getColor(row.root, R.attr.patroAccentTeal) else com.google.android.material.color.MaterialColors.getColor(row.root, R.attr.patroInkPrimary))
+            row.open.isEnabled = controller != null
+            row.open.setOnClickListener { toggle(station.id) }
             fun updateStar() {
                 val selected = station.id in saved
                 row.star.text = if (selected) "★" else "☆"
@@ -139,15 +165,77 @@ class RadioActivity : AppCompatActivity() {
         }
     }
 
-    private fun openStation(station: Station) {
-        // Request a browser Custom Tab. Ordinary browsers can handle the same HTTPS intent.
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(station.url)).apply {
-            putExtras(Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) })
+    override fun onStart() {
+        super.onStart()
+        connect()
+    }
+
+    private fun connect() {
+        val token = SessionToken(this, ComponentName(this, RadioService::class.java))
+        val future = MediaController.Builder(this, token).buildAsync()
+        connection = future
+        future.addListener({
+            if (connection !== future) return@addListener
+            binding.hint.setOnClickListener(null)
+            controller = runCatching { future.get() }.getOrNull()
+            controller?.addListener(listener)
+            render(false)
+            updatePlayer()
+            if (controller == null) {
+                binding.hint.text = if (np) "प्लेयर खुलेन। फेरि प्रयास गर्न थिच्नुहोस्।" else "Player unavailable. Tap to retry."
+                binding.hint.setOnClickListener { connect() }
+            }
+        }, ContextCompat.getMainExecutor(this))
+    }
+
+    override fun onStop() {
+        controller?.removeListener(listener)
+        controller = null
+        connection?.let { MediaController.releaseFuture(it) }
+        connection = null
+        super.onStop()
+    }
+
+    private fun toggle(id: String) {
+        val player = controller ?: return
+        if (player.currentMediaItem?.mediaId == id && player.playWhenReady &&
+            player.playbackState in listOf(Player.STATE_BUFFERING, Player.STATE_READY)) {
+            player.pause()
+        } else tune(id)
+    }
+
+    private fun tune(id: String) {
+        controller?.apply {
+            setMediaItem(MediaItem.Builder().setMediaId(id).build())
+            prepare()
+            play()
         }
-        try {
-            startActivity(intent)
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, if (np) "रेडियो खोल्न ब्राउजर चाहिन्छ।" else "A browser is required.", Toast.LENGTH_LONG).show()
+    }
+
+    private fun updatePlayer() {
+        val player = controller ?: return
+        val old = activeId
+        activeId = player.currentMediaItem?.mediaId
+        rows.items.forEachIndexed { index, station ->
+            if (station.id == old || station.id == activeId) rows.notifyItemChanged(index)
+        }
+        binding.playerBar.visibility = if (activeId == null) View.GONE else View.VISIBLE
+        if (activeId == null) return
+        val station = all?.find { it.id == activeId }
+        binding.playingName.text = (if (np) station?.local else station?.name) ?: player.mediaMetadata.title
+        val failed = player.playerError != null || player.playbackState == Player.STATE_ENDED
+        val pause = !failed && player.playWhenReady && player.playbackState != Player.STATE_IDLE
+        binding.togglePlay.setImageResource(if (pause) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play)
+        binding.togglePlay.contentDescription = when {
+            failed -> if (np) "फेरि प्रयास" else "Retry"
+            pause -> if (np) "रोक्नुहोस्" else "Pause"
+            else -> if (np) "सुन्नुहोस्" else "Play"
+        }
+        binding.playStatus.text = when {
+            failed -> if (np) "बजेन • फेरि ▶ थिच्नुहोस्" else "Unavailable • Retry ▶"
+            player.isPlaying -> if (np) "● प्रत्यक्ष" else "● LIVE"
+            !player.playWhenReady -> if (np) "रोकिएको छ" else "Paused"
+            else -> if (np) "जोडिँदैछ…" else "Connecting…"
         }
     }
 }

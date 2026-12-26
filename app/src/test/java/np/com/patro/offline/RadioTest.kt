@@ -6,18 +6,27 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RadioTest {
-    private val all = File("src/main/assets/nepal_radio.tsv").useLines { Radio.load(it) }
+    private val all = File("src/main/assets/nepal_radio.tsv").useLines { nepal ->
+        File("src/main/assets/radio_extra.tsv").useLines { Radio.load(nepal, it) }
+    }
     private fun nepali(query: String = "", province: Int = 0) =
         Radio.list(all, Radio.Filter.NEPALI, emptySet(), query, province)
 
-    @Test fun directoryHasDistinctPagesAndKeys() {
+    @Test fun directoryHasFeedsAndDistinctKeys() {
         assertEquals(559, nepali().size)
         assertEquals(10, Radio.list(all, Radio.Filter.HINDI, emptySet()).size)
-        assertEquals(all.size, all.map { it.url }.distinct().size)
+        val policy = File("src/main/res/xml/radio_network.xml").readText()
         assertEquals(all.size, all.map { it.id }.distinct().size)
-        all.forEach {
-            assertTrue(it.url.matches(Regex("https://(onlineradiobox[.]com/(np|in)/[a-z0-9]+/|www[.]hamropatro[.]com/radio/[A-Za-z0-9._%()-]+)")))
-            assertTrue(it.name.isNotBlank())
+        all.forEach { station ->
+            assertTrue(station.streams.isNotEmpty())
+            station.streams.forEach { url ->
+                val uri = java.net.URI(url)
+                assertTrue(url, uri.scheme in setOf("http", "https") && uri.host != null)
+                assertNull(uri.userInfo)
+                assertFalse(url.contains("/en/radio/") || url.contains("onlineradiobox.com"))
+                if (uri.scheme == "http") assertTrue(policy.contains("<domain includeSubdomains=\"false\">${uri.host}</domain>"))
+            }
+            assertTrue(station.name.isNotBlank())
         }
     }
 

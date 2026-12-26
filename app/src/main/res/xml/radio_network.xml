@@ -1,0 +1,12 @@
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">108.178.13.122</domain>
+        <domain includeSubdomains="false">216.55.141.189</domain>
+        <domain includeSubdomains="false">live.itech.host</domain>
+        <domain includeSubdomains="false">onlineradio.websoftitnepal.com</domain>
+        <domain includeSubdomains="false">stream.zeno.fm</domain>
+        <domain includeSubdomains="false">streaming.hamropatro.com</domain>
+        <domain includeSubdomains="false">streaming.softnep.net</domain>
+    </domain-config>
+</network-security-config>
