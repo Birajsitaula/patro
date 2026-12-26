@@ -1,9 +1,15 @@
 package np.com.patro.offline.ui
 
 import android.os.Bundle
+import android.text.style.ForegroundColorSpan
+import androidx.core.text.buildSpannedString
+import androidx.core.text.inSpans
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.MotionEvent
+import androidx.recyclerview.widget.RecyclerView
+import kotlin.math.abs
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.Spinner
@@ -64,6 +70,32 @@ class CalendarFragment : Fragment() {
         }
         binding.rvCalendarGrid.layoutManager = GridLayoutManager(ctx, 7)
         binding.rvCalendarGrid.adapter = adapter
+        binding.rvCalendarGrid.itemAnimator = null
+        binding.rvCalendarGrid.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
+            private var x = 0f
+            private var y = 0f
+            private var tracking = false
+            override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
+                when (e.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        x = e.x
+                        y = e.y
+                        tracking = true
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        val dx = e.x - x
+                        if (tracking && abs(dx) > 56 * resources.displayMetrics.density &&
+                            abs(dx) > abs(e.y - y) * 1.6f) {
+                            tracking = false
+                            rv.post { if (_binding?.rvCalendarGrid === rv) stepMonth(if (dx < 0) 1 else -1) }
+                            return true
+                        }
+                    }
+                    else -> tracking = false
+                }
+                return false
+            }
+        })
 
         binding.btnPrevMonth.setOnClickListener { stepMonth(-1) }
         binding.btnNextMonth.setOnClickListener { stepMonth(1) }
@@ -173,9 +205,24 @@ class CalendarFragment : Fragment() {
             .show()
     }
 
+    private var renderedState: PatroUiState? = null
+
     private fun renderState(state: PatroUiState) {
+        val previous = renderedState
+        renderedState = state
+        if (previous != null && previous.selectedBsDate.year == displayedYear &&
+            previous.selectedBsDate.month == displayedMonth &&
+            previous.copy(selectedBsDate = state.selectedBsDate) == state) {
+            adapter.select(state.selectedBsDate)
+            renderSelectedDayDetails(state)
+            return
+        }
         val isNp = state.isNepali
 
+        binding.tvGridLegend.text = buildSpannedString {
+            inSpans(ForegroundColorSpan(binding.tvWd0.currentTextColor)) { append("■") }
+            append(if (isNp) "  बिदा        ●  पर्व वा कार्यक्रम" else "  Day off        ●  Festival or event")
+        }
         // Weekday headers
         val wdViews = listOf(
             binding.tvWd0, binding.tvWd1, binding.tvWd2, binding.tvWd3,
@@ -272,6 +319,12 @@ class CalendarFragment : Fragment() {
         val panchang = PanchangEngine.calculateForDate(selBs, state.city, isNp)
         val selAd = panchang.adDate
 
+        val today = selBs == state.todayBsDate
+        val dayLabel = if (isNp) {
+            if (today) "आज" else "छानिएको दिन"
+        } else if (today) "Today" else "Selected day"
+        val city = if (isNp) panchang.city.nameNp else panchang.city.nameEn
+        binding.dateBanner.tvDayContext.text = "$dayLabel   •   $city"
         binding.dateBanner.tvSelectedBs.text = if (isNp) {
             "${NepaliNumerals.formatBsDate(selBs, true)} बि.सं."
         } else {
@@ -361,6 +414,7 @@ class CalendarFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        renderedState = null
         super.onDestroyView()
         _binding = null
     }

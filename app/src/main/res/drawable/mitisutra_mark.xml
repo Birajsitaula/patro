@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#CA972F" android:pathData="M23,1H77Q99,1 99,23V77Q99,99 77,99H23Q1,99 1,77V23Q1,1 23,1Z"/>
+    <path android:fillColor="#FFE8A4" android:pathData="M23,2H77Q98,2 98,23V77Q98,98 77,98H23Q2,98 2,77V23Q2,2 23,2Z"/>
+    <path android:fillColor="#FAFBFC" android:pathData="M23,4H77Q96,4 96,23V77Q96,96 77,96H23Q4,96 4,77V23Q4,4 23,4Z"/>
+    <!-- Calendar cover, page and rings -->
+    <path android:fillColor="#CE0A31" android:pathData="M22,19H27V24A5,5 0,0 0,37 24V19H63V24A5,5 0,0 0,73 24V19H78Q85,19 85,26V62L81,60V34H19V77Q19,80 22,80H58L60,84H22Q15,84 15,77V26Q15,19 22,19Z"/>
+    <path android:fillColor="#06245D" android:pathData="M29,16a3,3 0,0 1,6 0V24a3,3 0,0 1,-6 0Z M65,16a3,3 0,0 1,6 0V24a3,3 0,0 1,-6 0Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M42,23Q43,32 50,32Q57,32 58,23L54,27L53,26L55,24L52,24L53,22L51,23L50,21L49,23L47,22L48,24L45,24L47,26L46,27Z"/>
+    <path android:strokeColor="#CA1037" android:strokeWidth="1.2"
+        android:pathData="M22,46H33 M22,57H35 M22,68H47 M32,46V77 M44,37V44 M44,72V77 M56,37V44 M56,72V77 M68,37V60 M66,46H78 M64,57H78"/>
+    <!-- Keyboard key and Devanagari ka -->
+    <path android:fillColor="#06245D" android:pathData="M69,62H79Q85,62 85,68V80Q85,85 80,85H66Q61,85 62,80L63,73L66,72L67,67Q67,62 69,62Z"/>
+    <path android:fillColor="#E9F1F7" android:pathData="M71,64H78Q81,64 81,68V75Q81,78 78,78H69Q66,78 67,74L68,67Q68,64 71,64Z"/>
+    <path android:fillColor="#06245D" android:pathData="M34,46H63L66,50H52V71L48,68V50H37Z"/>
+    <path android:strokeColor="#FAFBFC" android:strokeWidth="6" android:strokeLineCap="round"
+        android:pathData="M62,68C58,77 71,77 73,70"/>
+    <path android:strokeColor="#06245D" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M49,57C41,48 35,60 41,62C49,65 52,51 59,55C67,60 54,65 59,71C62,76 71,75 73,70"/>
+</vector>

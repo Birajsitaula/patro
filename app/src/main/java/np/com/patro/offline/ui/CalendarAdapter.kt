@@ -27,6 +27,15 @@ class CalendarAdapter(
         notifyDataSetChanged()
     }
 
+    fun select(date: BsDate) {
+        val previous = selectedDate
+        if (previous == date) return
+        selectedDate = date
+        cells.forEachIndexed { index, cell ->
+            if (cell != null && (cell.bsDate == previous || cell.bsDate == date)) notifyItemChanged(index)
+        }
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DayViewHolder {
         val binding = ItemCalendarDayBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return DayViewHolder(binding)

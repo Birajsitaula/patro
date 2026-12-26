@@ -32,20 +32,22 @@ object RomanNepali {
         "u" to ("उ" to "ु"), "e" to ("ए" to "े"), "o" to ("ओ" to "ो")
     )
 
+    // Longest digraph/trigraph first, indexed once rather than scanning the alphabet on every tap.
+    private val tokens = (vowels.keys + consonants.keys).sortedByDescending { it.length }.groupBy { it[0] }
+
     fun convert(word: String): String {
         words[word]?.let { return it }
         val output = StringBuilder()
         var i = 0
         var consonant = false
         while (i < word.length) {
-            val vowel = vowels.keys.firstOrNull { word.startsWith(it, i) }
-            if (vowel != null) {
-                val forms = vowels.getValue(vowel)
+            val key = tokens[word[i]]?.firstOrNull { word.startsWith(it, i) } ?: return word
+            val forms = vowels[key]
+            if (forms != null) {
                 output.append(if (consonant) forms.second else forms.first)
                 consonant = false
-                i += vowel.length
+                i += key.length
             } else {
-                val key = consonants.keys.firstOrNull { word.startsWith(it, i) } ?: return word
                 if (consonant) output.append('्')
                 output.append(consonants.getValue(key))
                 consonant = true

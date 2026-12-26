@@ -29,7 +29,7 @@
                     android:id="@+id/btn_prev_month"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:background="?attr/patroFocusableDrawable"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Previous Month"
                     android:focusable="true"
                     android:padding="12dp"
@@ -61,10 +61,10 @@
                     android:minWidth="0dp"
                     android:paddingHorizontal="14dp"
                     android:text="आज"
-                    android:textColor="?attr/colorPrimary"
+                    android:textColor="?attr/colorOnPrimary"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    app:backgroundTint="?attr/patroBgCardElevated"
+                    app:backgroundTint="?attr/colorPrimary"
                     app:cornerRadius="18dp"
                     android:minHeight="48dp"
                     android:paddingStart="10dp"
@@ -73,7 +73,7 @@
                     android:id="@+id/btn_next_month"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:background="?attr/patroFocusableDrawable"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Next Month"
                     android:focusable="true"
                     android:padding="12dp"
@@ -166,6 +166,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1" />
+            <TextView
+                android:id="@+id/tv_grid_legend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp"
+                android:textColor="?attr/patroInkSecondary"
+                android:textSize="12sp" />
         </LinearLayout>
         <!-- Right Pane: Selected Day Panchang & Events -->
         <androidx.core.widget.NestedScrollView

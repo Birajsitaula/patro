@@ -56,9 +56,9 @@ class KeyboardActivity : AppCompatActivity() {
             instructions.text = if (np) "अरू एपमा पनि चलाउन MitiSutra नेपाली सक्षम गरेर छान्नुहोस्।"
                 else "To type in other apps, enable and select MitiSutra नेपाली."
             helpText.text = if (np) {
-                "अ आ थिचेर स्वर अक्षर लेख्नुहोस्। क + ि = कि, क + ् + र = क्र। Roman मा namaste लेख्दा नमस्ते बन्छ। भाषा बदल्न स्पेसमा दायाँ वा बायाँ स्वाइप गर्नुहोस्। ग्लोब थिचेर पहिलेकै किबोर्ड छान्न सक्नुहुन्छ।\n\nकिबोर्डले टाइप गरेको कुरा रेकर्ड गर्दैन वा सर्भरमा पठाउँदैन।"
+                "अ आ थिचेर स्वर अक्षर लेख्नुहोस्। क + ि = कि, क + ् + र = क्र। Roman मा namaste लेख्दा नमस्ते बन्छ। भाषा बदल्न स्पेसमा दायाँ वा बायाँ स्वाइप गर्नुहोस्। ग्लोब थिचेर पहिलेकै किबोर्ड छान्न सक्नुहुन्छ।\n\nइमोजी थिचिराखेर ★ मा राख्न वा हटाउन मिल्छ। 🇳🇵 मा नेपाली सन्देश छन्।\n\nकिबोर्डले टाइप गरेको कुरा रेकर्ड गर्दैन वा सर्भरमा पठाउँदैन।"
             } else {
-                "Tap अ आ for vowels. क + ि = कि and क + ् + र = क्र. In Roman mode, type namaste for नमस्ते. Swipe the space bar to change languages. Use the globe to switch back.\n\nThe keyboard does not log or transmit your typing."
+                "Tap अ आ for vowels. क + ि = कि and क + ् + र = क्र. In Roman mode, type namaste for नमस्ते. Swipe the space bar to change languages. Use the globe to switch back.\n\nHold an emoji to add or remove a favorite. Tap 🇳🇵 for Nepali greetings.\n\nThe keyboard does not log or transmit your typing."
             }
             enable.setOnClickListener {
                 try {

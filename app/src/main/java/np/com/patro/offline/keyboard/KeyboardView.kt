@@ -34,6 +34,9 @@ internal class KeyboardView(
 ) : LinearLayout(context) {
     private var mode = Mode.NEPALI
     private var shifted = false
+    private val latinKeys = mutableMapOf<TextView, String>()
+    private var shiftButton: ImageButton? = null
+    private var pendingSpace: View? = null
     private var roman = ""
     private var preferred = Mode.NEPALI
     private var language = Mode.NEPALI
@@ -58,6 +61,7 @@ internal class KeyboardView(
 
     init {
         orientation = VERTICAL
+        isMotionEventSplittingEnabled = true
         layoutDirection = LAYOUT_DIRECTION_LTR
         setPadding(dp(3), dp(3), dp(3), dp(5))
         render()
@@ -87,6 +91,7 @@ internal class KeyboardView(
     }
 
     fun clearWord() {
+        if (roman.isEmpty() && preview.text == "Roman → नेपाली") return
         roman = ""
         preview.text = "Roman → नेपाली"
     }
@@ -113,11 +118,30 @@ internal class KeyboardView(
         } else {
             finishWord()
             connection()?.commitText(value, 1)
-            if (shifted && mode == Mode.ENGLISH) {
-                shifted = false
-                render()
-            }
+            if (shifted && mode == Mode.ENGLISH) setEnglishShift(false)
         }
+    }
+
+    private fun setEnglishShift(enabled: Boolean) {
+        shifted = enabled
+        latinKeys.forEach { (button, lower) ->
+            val letter = if (enabled) lower.uppercase() else lower
+            button.text = letter
+            button.contentDescription = letter
+        }
+        shiftButton?.apply {
+            isSelected = enabled
+            setColorFilter(if (enabled) accent else ink)
+        }
+    }
+
+    // Resolve an overlapping space before the next finger's letter, while retaining swipes.
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_POINTER_DOWN) {
+            pendingSpace?.performClick()
+            pendingSpace = null
+        }
+        return super.dispatchTouchEvent(event)
     }
 
     private fun delete() {
@@ -159,7 +183,7 @@ internal class KeyboardView(
     private fun LinearLayout.key(
         label: String, weight: Float = 1f, active: Boolean = false,
         description: String = label, icon: Int = 0, toolbar: Boolean = false,
-        special: Boolean = false, space: Boolean = false, click: () -> Unit
+        special: Boolean = false, space: Boolean = false, immediate: Boolean = false, click: () -> Unit
     ) {
         val surface = palette.key.opaque
         val fill = when {
@@ -228,17 +252,40 @@ internal class KeyboardView(
                 click()
             }
         }
+        if (icon == R.drawable.ic_key_shift) shiftButton = button as ImageButton
+        if (immediate) {
+            if (mode == Mode.ENGLISH && label.length == 1 && label[0].isLetter()) {
+                latinKeys[button as TextView] = label.lowercase()
+            }
+            // Preserve press order when two thumbs overlap, without posting an extra click on UP.
+            button.setOnTouchListener { v, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        v.isPressed = true
+                        v.performClick()
+                    }
+                    MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_UP -> v.isPressed = false
+                }
+                true
+            }
+        }
         if (space) {
             var startX = 0f
             button.setOnTouchListener { v, event ->
                 when (event.actionMasked) {
                     MotionEvent.ACTION_DOWN -> {
+                        pendingSpace = v
                         startX = event.x
                         v.isPressed = true
                     }
-                    MotionEvent.ACTION_CANCEL -> v.isPressed = false
+                    MotionEvent.ACTION_CANCEL -> {
+                        pendingSpace = null
+                        v.isPressed = false
+                    }
                     MotionEvent.ACTION_UP -> {
                         v.isPressed = false
+                        if (pendingSpace !== v) return@setOnTouchListener true
+                        pendingSpace = null
                         val dx = event.x - startX
                         if (kotlin.math.abs(dx) < dp(34)) {
                             v.performClick()
@@ -271,6 +318,9 @@ internal class KeyboardView(
     }
 
     private fun render() {
+        pendingSpace = null
+        latinKeys.clear()
+        shiftButton = null
         removeAllViews()
         background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
             intArrayOf(palette.start.opaque, palette.end.opaque)).apply {
@@ -307,9 +357,7 @@ internal class KeyboardView(
             gallery.select(style.palette)
         }
         if (emojis) {
-            for (line in listOf("😀 😄 😂 😊 😍 🥰 😘 😎", "🥳 🤔 😢 😭 😅 😮 🙏 👍", "❤️ 🧡 💙 💚 💜 💕 ✨ 🌹", "🇳🇵 🎉 🎂 🎁 🔥 ☀️ 🌙 ✅")) {
-                row().apply { for (emoji in line.split(" ")) key(emoji) { type(emoji) } }
-            }
+            addView(EmojiPanel(context, style, np, privateField, dp(rowDp), ::type))
             row().apply {
                 key(language.label, 2f, special = true) { switchMode(language) }
                 key("Space", 4f) { type(" ") }
@@ -346,7 +394,7 @@ internal class KeyboardView(
         }
         if (style.numbers && mode != Mode.SYMBOLS && !(shifted && mode == Mode.NEPALI)) {
             val digits = if (mode == Mode.NEPALI) "१२३४५६७८९०" else "1234567890"
-            row(digits = true).apply { digits.forEach { digit -> key(digit.toString()) { type(digit.toString()) } } }
+            row(digits = true).apply { digits.forEach { digit -> key(digit.toString(), immediate = true) { type(digit.toString()) } } }
         }
         for ((index, line) in rows.withIndex()) {
             row().apply {
@@ -354,9 +402,9 @@ internal class KeyboardView(
                 if (latin && index == 1) spacer()
                 if (index == rows.lastIndex) {
                     when (mode) {
-                        Mode.ENGLISH -> key("", 1.5f, shifted, "Shift", R.drawable.ic_key_shift, special = true) {
-                            shifted = !shifted
-                            render()
+                        Mode.ENGLISH -> key("", 1.5f, description = "Shift", icon = R.drawable.ic_key_shift,
+                            special = true, immediate = true) {
+                            setEnglishShift(!shifted)
                         }
                         Mode.ROMAN -> key("ABC", 1.5f, special = true) { switchMode(Mode.ENGLISH) }
                         Mode.NEPALI, Mode.SYMBOLS -> {
@@ -370,18 +418,22 @@ internal class KeyboardView(
                 for (value in line.split(" ")) {
                     val label = if (value.length == 1 && value[0] in 'ँ'..'ः' ||
                         value.length == 1 && value[0] in '़'..'्') "◌$value" else value
-                    key(label) { type(value) }
+                    key(label, immediate = true) {
+                        type(if (mode == Mode.ENGLISH && !shifted) value.lowercase()
+                            else if (mode == Mode.ENGLISH) value.uppercase() else value)
+                    }
                 }
                 if (latin && index == 1) spacer()
                 if (index == rows.lastIndex) deleteKey()
             }
         }
+        if (mode == Mode.ENGLISH && shifted) setEnglishShift(true)
         row().apply {
             val symbols = mode == Mode.SYMBOLS
             key(if (symbols) language.label else "!#1", 1.5f, special = true) {
                 switchMode(if (symbols) language else Mode.SYMBOLS)
             }
-            key(",") { type(",") }
+            key(",", immediate = true) { type(",") }
             key("", icon = R.drawable.ic_key_globe, special = true,
                 description = if (np) "किबोर्ड बदल्नुहोस्" else "Switch keyboard") {
                 finishWord()
@@ -390,7 +442,7 @@ internal class KeyboardView(
             val name = if (language == Mode.ENGLISH) "English" else language.label
             key("‹   $name   ›", 4f, space = true, description = "Space • $name") { type(" ") }
             val stop = if (mode == Mode.NEPALI || mode == Mode.ROMAN) "।" else "."
-            key(stop) { type(stop) }
+            key(stop, immediate = true) { type(stop) }
             key("", 1.5f, true, "Enter", icon = R.drawable.ic_key_enter) { finishWord(); enter() }
         }
     }
